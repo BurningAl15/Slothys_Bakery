@@ -141,3 +141,13 @@ FastTask adicional: `58597408-1a77-4a59-83b2-ca67ae21798a` (`testing`). Codex co
 - Se amplió el catálogo a diez logros: primera práctica y completar Práctica en los tres minijuegos.
 - `BakeryStats.RecordPractice` registra por tema una sola vez y mantiene `practice.finished` / `practice.topics`. Antes de sumar, migra los contadores legacy `bakery.practice.mg1/mg2/mg3.count`; los jugadores con prácticas anteriores conservan sus hitos.
 - Añadidas las claves ES/EN al builder. Unity Pipeline sigue sin encontrar un Editor conectado (comprobado el 2026-11-25); el cambio no se compiló ni probó. Validar migración usando PlayerPrefs QA aislado y que la lista de diez filas quepa en el modal.
+
+
+## Ficha de Google Play y App Store preparada (Claude, 2026-11-29, sin subir)
+
+- Entrega: `/Users/aldhairvera/server/projects/UnityProjects/FatcatGameStudio/CurrentlyWorkin/store-listings/2026-11-29/slothys-bakery/`. Informe: `/Users/aldhairvera/server/projects/UnityProjects/FatcatGameStudio/CurrentlyWorkin/store-listings/2026-11-29/INFORME_CODEX.md`. Manifiesto: `/Users/aldhairvera/server/projects/UnityProjects/FatcatGameStudio/CurrentlyWorkin/store-listings/2026-11-29/MANIFEST.md`. Tarea FastTask «Renovar ficha de Google Play y App Store…» en `testing`.
+- Build mostrado: 1.0.20 (Android 25 / iOS 14), commit `f3b1ddc`. Capturas reales ES/EN en 4 medidas con `BakeryStoreCaptureTests` (nuevo; ignorado sin `FATCAT_STORE_CAPTURE_DIR`). Correrlo con `/Users/aldhairvera/server/projects/UnityProjects/FatcatGameStudio/CurrentlyWorkin/store-listings/2026-11-29/_tools/capture_bakery.sh`, que respalda y restaura el plist de preferencias del editor (el scope de test no cubre idioma, nombre ni estadísticas).
+- Gráfico destacado 1024×500 y textos ES/EN dentro de los límites; metadata fastlane incluida.
+- Hallazgos (no corregidos): la intro del narrador en MG1 dice «Welcome to Slothy's Bakery» en inglés con el juego en español; la escena final capturada fuera de cámara sale vacía (verificar en dispositivo); en iPad (4:3) la tarjeta de pista de MG1 se corta a la izquierda y «Comprobar» de MG3 queda al borde.
+- Seis idiomas según el propietario (tablas FR/IT/DE/PT presentes); confirmar en el build antes de declararlo en las tiendas.
+- Sin video. Nada subido, guardado ni enviado.

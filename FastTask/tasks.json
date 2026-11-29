@@ -40,6 +40,15 @@
       "createdAt": "2026-11-27T23:10:00-05:00",
       "updatedAt": "2026-11-28T12:00:00-05:00",
       "description": "Pedido del propietario 2026-11-27: los botones Reset y Enviar están mal posicionados en el UI, y la respuesta debe aceptar solo dígitos y '/' (fracciones como 2/2). Rama fix/bakery-mg1-answer-input. Evidencia para done: capturas 16:9 y 20:9 sin solapes, test que rechaza letras y acepta 2/2, prueba en dispositivo con teclado del sistema.\n\n2026-11-28: teclado propio en MG1 y MG3, Reset/Submit separados, platos de MG1 corregidos; test del teclado y captura del paso de entrada. Falta prueba en dispositivo."
+    },
+    {
+      "id": "0bc7f159-460c-4762-9da9-e3e7cb59b848",
+      "title": "Renovar ficha de Google Play y App Store (capturas, gráfico destacado, textos ES/EN)",
+      "status": "testing",
+      "createdAt": "2026-11-29T02:30:00-05:00",
+      "updatedAt": "2026-11-29T02:30:00-05:00",
+      "description": "Pedido del propietario 2026-11-29. Materiales preparados por Claude para el build 1.0.20 (Android 25 / iOS 14): capturas reales ES/EN a medida de tienda (Play teléfono 1920x1080, Play tablet 2560x1600, iPhone 6,9\" 2868x1320, iPad 13\" 2752x2064), gráfico destacado 1024x500, textos finales ES/EN (Play es-419/en-US, App Store es-MX/en-US) y metadata fastlane. Entrega: /Users/aldhairvera/server/projects/UnityProjects/FatcatGameStudio/CurrentlyWorkin/store-listings/2026-11-29/slothys-bakery/ ; manifiesto /Users/aldhairvera/server/projects/UnityProjects/FatcatGameStudio/CurrentlyWorkin/store-listings/2026-11-29/MANIFEST.md ; informe /Users/aldhairvera/server/projects/UnityProjects/FatcatGameStudio/CurrentlyWorkin/store-listings/2026-11-29/INFORME_CODEX.md. NO subido ni enviado a ninguna tienda. Pendiente: revisión y carga por Codex, comparación con lo ya guardado en las consolas, y los errores de UI del build listados en el informe (§4). Sin video: no hay grabaciones actuales.",
+      "handoffPath": "Documentation/CLAUDE_HANDOFF_NEXT.md"
     }
   ]
 }
