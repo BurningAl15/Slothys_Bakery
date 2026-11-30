@@ -76,7 +76,9 @@ namespace Fatcat.Slothy.Bakery.Shell
 
         private void OnDisable()
         {
-            if (_refreshRoutine != null) { StopCoroutine(_refreshRoutine); _refreshRoutine = null; }
+            // A download cut short by hiding the shelf is retried next time it shows (it used to stay marked as
+            // done, so the cached registry stayed old for the whole session: iOS showed no games).
+            if (_refreshRoutine != null) { StopCoroutine(_refreshRoutine); _refreshRoutine = null; _refreshed = false; }
             KillAnimations();
         }
 

@@ -382,7 +382,9 @@ namespace Fatcat.Slothy.Bakery.Shell
 
         public void CloseMoreGames()
         {
-            if (_promoRefresh != null) { StopCoroutine(_promoRefresh); _promoRefresh = null; }
+            // Let a running download finish and cache the registry (closing early used to throw it away). Only the
+            // batch-mode tests stop it, to avoid "Curl error 42" across domain reloads.
+            if (_promoRefresh != null && Application.isBatchMode) { StopCoroutine(_promoRefresh); _promoRefresh = null; }
             if (moreGamesPanelHost != null) moreGamesPanelHost.Close();
             else if (moreGamesPanel != null) moreGamesPanel.SetActive(false);
         }
