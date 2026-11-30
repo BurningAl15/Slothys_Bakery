@@ -58,8 +58,27 @@ namespace INART.SlothyBakery.SceneTransition
             EnsureOverlay();
         }
 
+        private static bool _revealOnLoadHooked;
+
+        /// <summary>The fade overlay survives scene loads, but only minigame scenes (GameManager) fade it back in.
+        /// Leaving the final scene with "Back" faded to black and loaded the main menu, which never revealed it:
+        /// an endless black screen that also blocked every touch (owner, 2026-11-30). Every scene load now
+        /// clears a fade left on screen; a scene that fades in itself just restarts the same short tween.</summary>
+        private static void RevealAfterLoad(Scene scene, LoadSceneMode mode)
+        {
+            if (_overlayFadeImage == null || _overlayFadeImage.color.a <= 0.01f) return;
+            _overlayFadeImage.DOKill();
+            _overlayFadeImage.DOFade(0f, 0.35f).SetEase(Ease.InOutQuad).SetUpdate(true)
+                .OnComplete(() => { if (_overlayFadeImage != null) _overlayFadeImage.raycastTarget = false; });
+        }
+
         private void EnsureOverlay()
         {
+            if (!_revealOnLoadHooked)
+            {
+                SceneManager.sceneLoaded += RevealAfterLoad;
+                _revealOnLoadHooked = true;
+            }
             if (_overlayFadeImage != null) return;
 
             _overlayCanvasGo = new GameObject("BakeryFadeOverlay", typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster));

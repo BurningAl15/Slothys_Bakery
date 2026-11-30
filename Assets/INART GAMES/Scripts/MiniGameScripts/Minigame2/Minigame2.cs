@@ -294,11 +294,11 @@ namespace INART.SlothyBakery.Base
                     stepDur);
 
                 SetValues();
-                if (!isTurnedOn && rounds[index]._spriteControl != null)
-                {
+                // The new round always shows its bread. isTurnedOn was still true from the previous round here (it is
+                // only reset at the end of Change), so the next plates came in empty (owner, 2026-11-30).
+                if (rounds[index]._spriteControl != null)
                     rounds[index]._spriteControl.TurnOnSprites();
-                    isTurnedOn = true;
-                }
+                isTurnedOn = true;
 
                 yield return AnimateRoundAlpha(0f, 1f, stepDur);
 
@@ -322,8 +322,6 @@ namespace INART.SlothyBakery.Base
                     yield return StartCoroutine(SceneTransitionController.Instance.FadeEffect_OUT());
                 SceneUtils.ToNextScene();
             }
-
-            isTurnedOn = false;
 
             currentCoroutine = null;
         }

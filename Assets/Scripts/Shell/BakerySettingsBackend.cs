@@ -15,6 +15,9 @@ namespace Fatcat.Slothy.Bakery.Shell
     /// </summary>
     public sealed class BakerySettingsBackend : SettingsBackendBehaviour
     {
+        /// <summary>App Store id: without it "Rate us" did nothing on iOS (owner, 2026-11-30).</summary>
+        public const string AppStoreId = "6839907319";
+
         const string VibrationKey = "cfg_gameplay_vib";
         const string RemindersKey = "cfg_notif_enabled";
 
@@ -97,7 +100,7 @@ namespace Fatcat.Slothy.Bakery.Shell
                     if (modesView != null) modesView.OpenAchievements();
                     break;
                 case "rate":
-                    BakeryParentalGate.Ask(() => FatCat.Mobile.StoreReview.OpenWriteReview(null, Application.identifier));
+                    BakeryParentalGate.Ask(() => FatCat.Mobile.StoreReview.OpenWriteReview(AppStoreId, Application.identifier));
                     break;
                 case "share":
                     BakeryParentalGate.Ask(ShareGame);
