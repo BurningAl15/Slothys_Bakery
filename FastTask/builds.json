@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "builds": [
+    {
+      "id": "518f70f3-cc50-4b5f-b167-e891693cdcab",
+      "platform": "ios",
+      "number": "1.0.22",
+      "iosBuild": "16",
+      "uploadRequested": true,
+      "status": "uploaded_testflight",
+      "source": "scripts/build-and-upload-stores.sh slothys-bakery ios --bump-version",
+      "createdAt": "2026-11-30T11:00:53-05:00",
+      "commit": "2b87b75 plus uncommitted project state and version bump",
+      "build": "Unity iOS export and signed Xcode archive succeeded; IPA uploaded.",
+      "storeStatus": "Apple API confirma VALID y asignación al grupo interno Test. QA en dispositivo pendiente."
+    }
+  ]
+}

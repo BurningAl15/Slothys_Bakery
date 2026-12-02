@@ -151,3 +151,78 @@ FastTask adicional: `58597408-1a77-4a59-83b2-ca67ae21798a` (`testing`). Codex co
 - Hallazgos (no corregidos): la intro del narrador en MG1 dice «Welcome to Slothy's Bakery» en inglés con el juego en español; la escena final capturada fuera de cámara sale vacía (verificar en dispositivo); en iPad (4:3) la tarjeta de pista de MG1 se corta a la izquierda y «Comprobar» de MG3 queda al borde.
 - Seis idiomas según el propietario (tablas FR/IT/DE/PT presentes); confirmar en el build antes de declararlo en las tiendas.
 - Sin video. Nada subido, guardado ni enviado.
+
+
+## Bakery App Store · 29 noviembre 2026
+
+ASC 1.0.20 build 14 asignado; datos de contacto de revisión de Café copiados y guardados. Validación de Apple requiere clasificación por edades, URL de privacidad, derechos y capturas iPad 13 y iPhone mediano. Se prepararon 8 capturas 2622×1206 por idioma en store-listings/2026-11-29/slothys-bakery/app-store/{en-US,es-MX}/iphone-dynamic-island-medium a partir de las originales, sin subirlas. La revisión automática impidió continuar en Chrome por límite de uso; no se envió ni publicó. FastTask cloud no confirmado.
+
+
+## Tiendas · seguimiento local 29 noviembre 2026
+
+Registro actualizado de pendientes en `CurrentlyWorkin/store-listings/2026-11-29/PENDIENTES_STORES.md`. Preparadas capturas iPhone mediano 2622×1206 para Pizza (7 por idioma) y Bakery (8 por idioma); no se han subido. Bakery conserva contacto guardado y precio gratuito autorizado por el propietario pendiente de configurar. La revisión automática del control de Chrome falló por límite de uso; no se ha enviado ni publicado. FastTask cloud no confirmado.
+
+
+## Encabezados App Store · 29 noviembre 2026
+
+Preparadas adaptaciones de los gráficos existentes de Café, Bakery y Pizza en `CurrentlyWorkin/store-listings/2026-11-29/<juego>/graficos/app-store-header-3840x1646.png`. PNG RGB, dimensiones verificadas. Son ampliaciones y recortes de originales de 2048×1000; no se han subido ni validado en la vista previa de Apple. Acceso a Chrome bloqueado por límite de revisión automática.
+
+
+## Materiales de tienda · 29 noviembre 2026
+
+Preparados conjuntos iPad `ipad-13-listas` para Bakery y Pizza, 6 PNG RGB 2752×2064 en cada idioma, sin las tomas identificadas con recorte. Revisada hoja de contacto de Bakery iPhone en español. FastTask Café registra Android 1.0.40 (46) aceptado en Internal y iOS 1.0.40 (14) subido a Apple; procesamiento y acceso de testers no confirmados. Ningún recurso de esta tanda fue subido a tiendas; sincronización cloud no verificada.
+
+
+## App Store Bakery · 29 noviembre 2026
+
+ASC versión 1.0.20 build 14: cargadas 8 capturas de iPhone mediano por idioma en-US y es-MX y 6 de iPad 13 por idioma. Al validar, Apple dejó de exigir las capturas y señaló URL de privacidad, derechos, privacidad y precio; se observó posteriormente URL de política en inglés en la página de privacidad (validar idioma y contenido). Contacto guardado. App Privacy se configuró en borrador: ID del dispositivo e interacción con producto, uso análisis, vinculados al usuario, sin seguimiento. No se pulsó Publicar: falta verificar que los tipos y finalidades cubran todos los SDK y flujos del build firmado; AnalyticsManager contiene eventos de sesión y respuestas, y Unity documenta ID de instalación cuando Analytics está habilitado. Versión local Unity 6000.6 y Analytics 6.3 usan consentimiento EndUserConsent; la inspección parcial no confirma recopilación real. Precio gratuito autorizado, pendiente configurar. No se envió a revisión. FastTask cloud no verificado.
+
+
+## Contradicción de privacidad · Bakery 1.0.20
+
+El export Xcode `Builds/Cli/iOS/SlothysBakery/Info.plist` indica 1.0.20. `UnityFramework/PrivacyInfo.xcprivacy` enumera, entre otros, ID de usuario/dispositivo, ubicación aproximada, interacción, rendimiento, diagnósticos, correo y compras; marca tracking=true para ID de dispositivo y compras, aunque NSPrivacyTracking global es false. Puede ser manifiesto genérico y no prueba flujos reales. El borrador ASC solo declara ID dispositivo e interacción, vinculados, análisis, sin tracking; NO PUBLICAR hasta reconciliar con SDK, configuración, servicios reales y build firmado.
+
+
+## App Store Connect · avance 29 noviembre 2026
+
+El propietario confirmó que todo el contenido de Bakery y Pizza es propio. Guardada en ambas apps la respuesta de Apple de que no contienen contenido de terceros. En la sección Privacidad se guardó en es-MX el mismo enlace de política que ya estaba presente en en-US para cada app; validar contenido actualizado por separado. Encabezados App Store cargados en las fichas en-US de Bakery y Pizza y en el borrador de Café 1.0.40; Apple muestra 1 de 1 en cada una. Café: creado borrador 1.0.40, build 14 asociado y guardado, publicación manual. Pizza: validación tras enlaces y derechos señala únicamente App Privacy; categorías ID dispositivo e interacción, análisis, vinculados y sin seguimiento configuradas en borrador, no publicadas. Bakery: el propietario publicó la declaración de privacidad; Apple permitió añadir 1.0.20 a revisión y muestra «Listo para revisión», con botón «Enviar a revisión»: NO consta envío. Persisten dudas sobre correspondencia de privacidad con el manifiesto del build; revisar antes de enviar. No se ha publicado ninguna app.
+
+
+## Google Play Bakery · 29 noviembre 2026
+
+En la ficha predeterminada de Play Console se guardaron como borrador descripción breve y completa en inglés, gráfico destacado nuevo y ocho capturas de teléfono en inglés. Se añadió es-419 y se guardaron título y descripciones españolas. La biblioteca de recursos se quedó cargando al intentar completar imágenes es-419; se eliminó la única imagen española sin guardar para conservar las ocho imágenes heredadas del inglés. Capturas de tablet pendientes de nuevas imágenes físicas del propietario para los tres juegos. Cambios no enviados a revisión. El propietario indicó que ya envió las tres apps a App Store; no se verificaron esos envíos en esta sesión. Pizza Play Console quedó cargando. FastTask cloud no confirmado.
+
+
+## Google Play · seis idiomas · 29 noviembre 2026
+
+Por pedido del propietario se prepararon borradores de título, descripción breve y completa en francés (fr-FR), alemán (de-DE), italiano (it-IT) y portugués brasileño (pt-BR) para Bakery y Pizza bajo `store-listings/2026-11-29/<juego>/metadata/android/`. Se validaron límites de 80 y 4000 caracteres. No están subidos ni revisados por hablante nativo; requieren contrastar con funciones efectivas y fichas existentes. Chrome no accesible porque la Mac está bloqueada. No se enviaron cambios a revisión.
+
+
+## Respuesta Apple 2.1 · 29 noviembre 2026
+
+Propietario reporta solicitud de grabación en dispositivo físico y notas de revisión; grabará los videos. Borradores locales en `../store-listings/2026-11-29/app-review-2.1/NOTES_DRAFT.md`, con datos aún por verificar. Estado, build y submission rechazados no contrastados directamente. No se adjuntó vídeo ni se reenvió. QA físico y sync FastTask cloud no confirmados.
+
+
+## 2026-11-30 — Reporte del owner (Claude)
+
+- MG2 con platos vacíos desde la ronda 2: `isTurnedOn` solo se reiniciaba al final de `Change`, así que la ronda nueva no encendía sus panes. Corregido.
+- Pantalla negra infinita al «Regresar» desde la escena final: el overlay persistente del fundido no se desvanecía en el menú. Ahora se limpia tras cada carga de escena.
+- Califícanos en iOS no hacía nada (sin App Store id): usa `6839907319`.
+- Tests nuevos: `BakeryRegressionPlayTests` (2/2), `FadeLayerPlayTests`. Suite 17/17 (+1 omitido). Commit `7cfa27b`. Build Android+iOS lanzado con `--bump-version` (script terminó con código 0; procesamiento y QA sin verificar).
+
+
+## TestFlight · 30 noviembre 2026
+
+2026-11-30T11:00:14-05:00 — iOS 1.0.22 (16): export Unity, archivo Xcode, IPA firmado y subida aceptada por Apple para TestFlight; incluye cambios hasta 2b87b75. Procesamiento y acceso de testers pendientes de comprobación; QA físico pendiente. Solo iOS, no se modificó el envío App Review.
+
+2026-11-30T11:04:07-05:00 — Apple API confirma VALID y asignación al grupo interno Test. QA en dispositivo pendiente; sincronización FastTask cloud no verificada.
+
+
+## App Review · videos físicos
+
+2026-11-30T12:12:15-05:00 — El propietario grabó 1.0.22 (16) en iPhone SE 3.ª gen; versión de iOS indicada como última disponible, número no confirmado. Video recortado, orientado y decodificado sin errores; adjunto App Store Review confirmado por API como COMPLETE. La versión rechazada aún tiene el build anterior; no reenviada. Apple rechazó escritura de API key (403) y la revisión automática bloqueó retirar build anterior de Bakery. Notas preparadas en ../store-listings/2026-11-29/app-review-2.1/NOTES_READY.md pero no guardadas en Apple. Sync FastTask cloud sin verificar.
+
+
+## Reenvío iOS · 30 noviembre 2026
+
+2026-11-30T12:23:14-05:00 — En App Store Connect se reemplazó el build por iOS 1.0.22 (16), correspondiente a la grabación física, y se reenvió el paquete c7e8f7be-e3be-47d7-aae7-a5eaf8d9b337. El detalle muestra Pendiente de revisión para el paquete y el único elemento (app); publicación manual. Video adjunto confirmado COMPLETE; el resultado de Apple aún pendiente. QA físico adicional y sincronización FastTask cloud no confirmados.
