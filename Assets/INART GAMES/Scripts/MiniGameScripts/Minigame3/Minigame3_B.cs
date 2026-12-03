@@ -90,16 +90,20 @@ namespace INART.SlothyBakery.Base
             }
 
             OptionsPerQuestion question = optionsGroup[index];
-            bool isCorrect = question.currentQuestion == 0
-                ? Math.Abs(answer - question.currentAnswer) < 1e-4d
-                : question.currentQuestion == 1
-                    ? answer > question.currentAnswer
-                    : question.currentQuestion == 2 && answer < question.currentAnswer;
+            bool isCorrect = MatchesQuestion(answer, question.currentQuestion, question.currentAnswer);
 
             if (isCorrect)
                 AcceptAnswer();
             else
                 RejectAnswer();
+        }
+
+        // Extracted without changing Option's comparison, for characterization tests.
+        private static bool MatchesQuestion(double answer, int question, double target)
+        {
+            return question == 0 ? Math.Abs(answer - target) < 1e-4d
+                : question == 1 ? answer > target
+                : question == 2 && answer < target;
         }
 
         private static bool TryParseFraction(string content, out double value)

@@ -1,3 +1,23 @@
+## 2026-12-02 — Caracterización Sakurai fase 2: validación (Claude)
+
+FastTask `5a07d42c-7ec8-4cd3-bd74-426753f34886` → `done`.
+
+- **Licencias:** Unity 6000.6.0f1 en batch conectó con LicensingClient fuera del sandbox. No se tocaron licencias ni credenciales.
+- **Revisión de la extracción:** `MatchesQuestion` en `Minigame3_B.cs` es idéntica a la expresión original de `Option`.
+- **Comando:** `Unity -batchmode -projectPath SlothysBakery -runTests -testPlatform EditMode`.
+- **Corrida 1:**
+  - 30 en total: 28 aprobadas, 1 fallida, 1 omitida. 0 `error CS`.
+  - El fallo era de la prueba. La tabla de MG3 suponía que «igual», «mayor» y «menor» se excluyen, pero hoy `33/99` contra el objetivo autorado `0.333333333333333` es a la vez «igual» (tolerancia 1e-4) y «mayor» (el dato guardado es apenas menor que 1/3).
+  - Se ajustó la tabla para fijar ese comportamiento real. Ninguna ronda autorada pide «mayor que 1/3», así que el jugador no lo ve hoy. El juego no se tocó.
+- **Corrida 2:** 30 en total: 29 aprobadas, 0 fallidas, 1 omitida (`StoreCapture`, necesita `FATCAT_STORE_CAPTURE_DIR`). 0 `error CS`.
+- **Addressables:** Unity borró `Assets/AddressableAssetsData/link.xml` y su `.meta` en cada corrida. Se recrearon desde `HEAD`; los grupos de Addressables no se tocaron.
+- **Preferencias:** respaldadas y restauradas con `defaults export/import` en cada corrida.
+- No hubo builds ni subidas.
+
+## 2026-12-02 — Caracterización Sakurai fase 2 (Codex)
+
+Documentación y tests de caracterización preparados; en Bakery se extrajo la comparación de MG3 a un método estático sin cambiar la regla. Unity 6000.6.0f1 batch no pudo conectar con LicensingClient dentro del sandbox; se interrumpió antes de compilar o ejecutar tests. Preferencias Bakery y Café respaldadas y restauradas con defaults. Suites, compilación y confirmación de comportamiento quedan pendientes. No se ejecutaron builds ni subidas. FastTask local en testing; sincronización cloud no verificada. Próximo paso: restaurar acceso al cliente de licencia y ejecutar ambas suites completas con respaldo/restauración de preferencias y revisión de git status y Addressables.
+
 # Slothy's Bakery — sistemas reutilizables y siguiente corte
 
 ## Checkpoint posterior — 2026-10-17

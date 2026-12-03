@@ -22,6 +22,71 @@ namespace Fatcat.Slothy.Bakery.Tests
         }
 
         [Test]
+        public void Mg2_AuthoredSignsMatchExactCrossProducts()
+        {
+            EditorSceneManager.OpenScene("Assets/INART GAMES/Scenes/3. Minigame2.unity", OpenSceneMode.Single);
+            var mg = Object.FindAnyObjectByType<Minigame2>(FindObjectsInactive.Include);
+            Assert.IsNotNull(mg);
+            var rounds = new SerializedObject(mg).FindProperty("rounds");
+            string[] expectedLeft = { "1/5", "1/2", "1/3", "1/6", "2/4", "5/5" };
+            string[] expectedRight = { "1/3", "1/4", "1/2", "1/3", "4/8", "3/3" };
+            Assert.AreEqual(6, rounds.arraySize);
+            for (int i = 0; i < rounds.arraySize; i++)
+            {
+                var round = rounds.GetArrayElementAtIndex(i);
+                var left = round.FindPropertyRelative("fractionValue_Left").stringValue;
+                var right = round.FindPropertyRelative("fractionValue_Right").stringValue;
+                Assert.AreEqual(expectedLeft[i], left, $"left round {i}");
+                Assert.AreEqual(expectedRight[i], right, $"right round {i}");
+                var l = left.Split('/'); var r = right.Split('/');
+                int comparison = (int.Parse(l[0]) * int.Parse(r[1])).CompareTo(int.Parse(r[0]) * int.Parse(l[1]));
+                // ValueManager: Less=0, Equals=1, Greater=2. SignUtils.Sign is reversed:
+                // Greater=0, Equals=1, Less=2; do not cast it to the authored value.
+                int expected = comparison < 0 ? 0 : comparison == 0 ? 1 : 2;
+                Assert.AreEqual(expected, round.FindPropertyRelative("correctAnswer").intValue, $"{left} vs {right}");
+            }
+        }
+
+        // Accepted modes per authored target (0.5, 0.4, 0.75, 0.333333333333333), comma-separated:
+        // E = equal (mode 0), G = greater (mode 1), L = less (mode 2). "X" = the parser rejects the input.
+        [TestCase("", "X")]
+        [TestCase("1/", "X")]
+        [TestCase("1/0", "X")]
+        [TestCase("0/1", "L,L,L,L")]
+        [TestCase("0/5", "L,L,L,L")]
+        [TestCase("1/1", "G,G,G,G")]
+        [TestCase("2/1", "G,G,G,G")]
+        [TestCase("1/2", "E,G,L,G")]
+        [TestCase("2/4", "E,G,L,G")]
+        // 33/99 = 1/3 is a little above the authored 0.333333333333333, so today it is both "equal" (1e-4 tolerance)
+        // and "greater". No authored round asks "greater than 1/3", so players cannot hit this; recorded as is.
+        [TestCase("33/99", "L,L,L,EG")]
+        [TestCase("49/99", "L,G,L,G")]
+        public void Mg3_CharacterizesParserAndActualComparison(string input, string accepted)
+        {
+            var type = typeof(Minigame3_B);
+            var parser = type.GetMethod("TryParseFraction", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+            var compare = type.GetMethod("MatchesQuestion", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+            Assert.IsNotNull(parser); Assert.IsNotNull(compare);
+            object[] args = { input, 0d };
+            bool parsed = (bool)parser.Invoke(null, args);
+            Assert.AreEqual(accepted != "X", parsed, input);
+            if (!parsed) return;
+            double[] targets = { 0.5d, 0.4d, 0.75d, 0.333333333333333d };
+            string[] perTarget = accepted.Split(',');
+            Assert.AreEqual(targets.Length, perTarget.Length);
+            for (int t = 0; t < targets.Length; t++)
+                for (int mode = 0; mode < 3; mode++)
+                {
+                    char code = mode == 0 ? 'E' : mode == 1 ? 'G' : 'L';
+                    Assert.AreEqual(perTarget[t].IndexOf(code) >= 0,
+                        (bool)compare.Invoke(null, new object[] { (double)args[1], mode, targets[t] }),
+                        $"{input}, target {targets[t]}, mode {mode}");
+                }
+            // Current behavior: 1/1 passes all four 'greater' cases; 0/1 all 'less' cases.
+        }
+
+        [Test]
         public void BuildSettings_ExcludesDevSceneAndOrdersReleaseFlow()
         {
             var devScene = EditorBuildSettings.scenes

@@ -14,7 +14,7 @@ Atender hallazgos estáticos de la revisión de los tres minijuegos propios de B
 - Campo vacío, sintaxis incompleta, tokens adicionales y denominador cero se consideran respuesta incorrecta; ya no se convierten en el valor 0.
 - La respuesta correcta bloquea el campo y el callback mientras se ejecuta la transición. El evento correcto, la animación y el analytics no se disparan otra vez durante esa ronda.
 - Al inicializar, el controlador valida la lista de preguntas, índices de texto, referencias usadas por las animaciones, curva/velocidad de animación y valores numéricos finitos. Si hay datos incompletos, deshabilita la interacción y deja un error identificable en Console.
-- La comparación de equivalencia conserva la tolerancia existente de 0.01. Confirmar la regla pedagógica antes de cambiarla a equivalencia racional exacta.
+- La comparación de equivalencia conserva la tolerancia actual de 1e-4. Confirmar la regla pedagógica antes de cambiarla a equivalencia racional exacta.
 
 ### MG2 — rondas configurables y reinicialización del selector de signos
 
