@@ -53,6 +53,24 @@ namespace Fatcat.Slothy.Bakery.Shell
             }
         }
 
+        /// <summary>Spanish fallback of "feedback.positive_only" (owner 2026-12-02, Minigame3).</summary>
+        public const string PositiveOnlyFallback =
+            "Usa números mayores que 0, aunque la respuesta sea correcta: contamos cosas que existen y no hay cosas negativas.";
+
+        /// <summary>A not-accepted answer with its own reason (no "try again"); the caller decides whether it counts.</summary>
+        public static void ShowMessageStamp(string key, string fallback, Vector3? worldPoint = null)
+        {
+            if (Application.isBatchMode) return;
+            try
+            {
+                FeedbackStamp.Wrong(Text(key, fallback), worldPoint ?? Vector3.zero);
+            }
+            catch (System.Exception)
+            {
+                // Same isolation as ShowAnswerStamp.
+            }
+        }
+
         public static string Text(string key, string fallback)
             => BakeryPromptLocalization.GetLocalizedOrFallback(key, fallback);
     }

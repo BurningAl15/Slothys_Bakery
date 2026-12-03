@@ -596,6 +596,10 @@ MonoBehaviour:
     m_Localized: Continuar
     m_Metadata:
       m_Items: []
+  - m_Id: 2980737216143360
+    m_Localized: "Usa n\xFAmeros mayores que 0, aunque la respuesta sea correcta: contamos cosas que existen y no hay cosas negativas."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

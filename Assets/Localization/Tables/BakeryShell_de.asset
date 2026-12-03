@@ -594,6 +594,10 @@ MonoBehaviour:
     m_Localized: Weiter
     m_Metadata:
       m_Items: []
+  - m_Id: 2980737216143360
+    m_Localized: "Nimm Zahlen gr\xF6\xDFer als 0, auch wenn die Antwort stimmt: Wir z\xE4hlen Dinge, die es gibt, und es gibt keine negativen Dinge."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

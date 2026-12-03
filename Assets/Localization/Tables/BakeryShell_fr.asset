@@ -594,6 +594,10 @@ MonoBehaviour:
     m_Localized: Continuer
     m_Metadata:
       m_Items: []
+  - m_Id: 2980737216143360
+    m_Localized: "Utilise des nombres plus grands que 0, m\xEAme si la r\xE9ponse est juste : on compte des choses qui existent, et il n'y a pas de choses n\xE9gatives."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

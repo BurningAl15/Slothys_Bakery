@@ -598,6 +598,10 @@ MonoBehaviour:
     m_Localized: Continua
     m_Metadata:
       m_Items: []
+  - m_Id: 2980737216143360
+    m_Localized: "Usa numeri maggiori di 0, anche se la risposta \xE8 giusta: contiamo cose che esistono, e non esistono cose negative."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

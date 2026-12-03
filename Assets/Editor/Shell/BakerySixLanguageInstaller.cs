@@ -164,6 +164,11 @@ namespace FatCat.Slothy.Tools
             ["feedback.streak"] = new("Série ×{0} !", "Serie ×{0}!", "Serie ×{0}!", "Série ×{0}!"),
             ["feedback.right"] = new("Bravo !", "Esatto!", "Richtig!", "Certo!"),
             ["feedback.try_again"] = new("Essaie encore", "Riprova", "Versuch es nochmal", "Tenta outra vez"),
+            ["feedback.positive_only"] = new(
+                "Utilise des nombres plus grands que 0, même si la réponse est juste : on compte des choses qui existent, et il n'y a pas de choses négatives.",
+                "Usa numeri maggiori di 0, anche se la risposta è giusta: contiamo cose che esistono, e non esistono cose negative.",
+                "Nimm Zahlen größer als 0, auch wenn die Antwort stimmt: Wir zählen Dinge, die es gibt, und es gibt keine negativen Dinge.",
+                "Usa números maiores que 0, mesmo que a resposta esteja certa: contamos coisas que existem, e não há coisas negativas."),
             ["feedback.title"] = new("Bien joué !", "Ben fatto!", "Gut gemacht!", "Muito bem!"),
             ["feedback.no_mistakes"] = new("Aucune erreur", "Nessun errore", "Keine Fehler", "Sem erros"),
             ["feedback.one_mistake"] = new("1 errore" == "1 error" ? "1 erreur" : "1 erreur", "1 errore", "1 Fehler", "1 erro"),

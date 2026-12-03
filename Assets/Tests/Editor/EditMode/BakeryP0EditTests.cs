@@ -65,7 +65,8 @@ namespace Fatcat.Slothy.Bakery.Tests
         public void Mg3_CharacterizesParserAndActualComparison(string input, string accepted)
         {
             var type = typeof(Minigame3_B);
-            var parser = type.GetMethod("TryParseFraction", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+            var parser = type.GetMethod("TryParseFraction", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static,
+                null, new[] { typeof(string), typeof(double).MakeByRefType() }, null);
             var compare = type.GetMethod("MatchesQuestion", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
             Assert.IsNotNull(parser); Assert.IsNotNull(compare);
             object[] args = { input, 0d };
@@ -83,7 +84,26 @@ namespace Fatcat.Slothy.Bakery.Tests
                         (bool)compare.Invoke(null, new object[] { (double)args[1], mode, targets[t] }),
                         $"{input}, target {targets[t]}, mode {mode}");
                 }
-            // Current behavior: 1/1 passes all four 'greater' cases; 0/1 all 'less' cases.
+            // The raw comparison: 1/1 passes all four 'greater' cases and 0/1 all 'less' cases. Option no longer
+            // reaches it with a 0 part: see Mg3_OnlyFractionsGreaterThanZeroCount.
+        }
+
+        // Owner 2026-12-02: only fractions greater than 0 count ("things that exist"), even when they would compare
+        // right; those get their own message and are not recorded as mistakes.
+        [TestCase("0/1", 2, 0.4d, Minigame3_B.AnswerCheck.NotPositive)]   // would be "less than 0.4"
+        [TestCase("0/5", 2, 0.333333333333333d, Minigame3_B.AnswerCheck.NotPositive)]
+        [TestCase("0/2", 0, 0.5d, Minigame3_B.AnswerCheck.NotPositive)]
+        [TestCase("-1/2", 2, 0.4d, Minigame3_B.AnswerCheck.NotPositive)]
+        [TestCase("1/-2", 2, 0.4d, Minigame3_B.AnswerCheck.NotPositive)]
+        [TestCase("1/0", 0, 0.5d, Minigame3_B.AnswerCheck.Invalid)]
+        [TestCase("", 0, 0.5d, Minigame3_B.AnswerCheck.Invalid)]
+        [TestCase("1/3", 2, 0.4d, Minigame3_B.AnswerCheck.Right)]
+        [TestCase("2/4", 0, 0.5d, Minigame3_B.AnswerCheck.Right)]
+        [TestCase("1/1", 1, 0.75d, Minigame3_B.AnswerCheck.Right)]
+        [TestCase("1/2", 2, 0.4d, Minigame3_B.AnswerCheck.Wrong)]
+        public void Mg3_OnlyFractionsGreaterThanZeroCount(string input, int question, double target, Minigame3_B.AnswerCheck expected)
+        {
+            Assert.AreEqual(expected, Minigame3_B.Evaluate(input, question, target), $"{input} ({question}, {target})");
         }
 
         [Test]

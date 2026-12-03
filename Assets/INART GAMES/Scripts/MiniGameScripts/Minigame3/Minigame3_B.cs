@@ -83,19 +83,27 @@ namespace INART.SlothyBakery.Base
                 index < 0 || index >= optionsGroup.Count || inputField == null)
                 return;
 
-            if (!TryParseFraction(inputField.text, out double answer))
-            {
-                RejectAnswer();
-                return;
-            }
-
             OptionsPerQuestion question = optionsGroup[index];
-            bool isCorrect = MatchesQuestion(answer, question.currentQuestion, question.currentAnswer);
+            switch (Evaluate(inputField.text, question.currentQuestion, question.currentAnswer))
+            {
+                case AnswerCheck.Right: AcceptAnswer(); break;
+                case AnswerCheck.NotPositive: RejectNotPositive(); break;
+                default: RejectAnswer(); break;
+            }
+        }
 
-            if (isCorrect)
-                AcceptAnswer();
-            else
-                RejectAnswer();
+        public enum AnswerCheck { Invalid, NotPositive, Wrong, Right }
+
+        /// <summary>
+        /// Owner 2026-12-02: only fractions greater than 0 count, because we are talking about things that exist
+        /// (there can be none, but never negative ones). A 0 (or negative) part is turned down with that reason even
+        /// when it would compare right, and it is not counted as a wrong answer.
+        /// </summary>
+        public static AnswerCheck Evaluate(string content, int question, double target)
+        {
+            if (!TryParseFraction(content, out int numerator, out int denominator)) return AnswerCheck.Invalid;
+            if (numerator <= 0 || denominator <= 0) return AnswerCheck.NotPositive;
+            return MatchesQuestion((double)numerator / denominator, question, target) ? AnswerCheck.Right : AnswerCheck.Wrong;
         }
 
         // Extracted without changing Option's comparison, for characterization tests.
@@ -109,6 +117,15 @@ namespace INART.SlothyBakery.Base
         private static bool TryParseFraction(string content, out double value)
         {
             value = 0d;
+            if (!TryParseFraction(content, out int numerator, out int denominator)) return false;
+            value = (double)numerator / denominator;
+            return !double.IsNaN(value) && !double.IsInfinity(value);
+        }
+
+        private static bool TryParseFraction(string content, out int numerator, out int denominator)
+        {
+            numerator = 0;
+            denominator = 0;
             if (string.IsNullOrWhiteSpace(content)) return false;
 
             string trimmed = content.Trim();
@@ -130,14 +147,10 @@ namespace INART.SlothyBakery.Base
                     StringSplitOptions.RemoveEmptyEntries);
             }
 
-            if (parts.Length != 2 ||
-                !int.TryParse(parts[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out int numerator) ||
-                !int.TryParse(parts[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out int denominator) ||
-                denominator == 0)
-                return false;
-
-            value = (double)numerator / denominator;
-            return !double.IsNaN(value) && !double.IsInfinity(value);
+            return parts.Length == 2 &&
+                int.TryParse(parts[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out numerator) &&
+                int.TryParse(parts[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out denominator) &&
+                denominator != 0;
         }
 
         void ClearInputField()
@@ -155,6 +168,16 @@ namespace INART.SlothyBakery.Base
             MessageManager.Instance?.Animate_Message(true);
             AnalyticsManager.Instance?.TrackAnswerCorrect(index);
             currentCoroutine = StartCoroutine(Change(1f));
+        }
+
+        /// <summary>A 0 or negative part: the reason is shown and the field cleared; no mistake is recorded.</summary>
+        private void RejectNotPositive()
+        {
+            Fatcat.Slothy.Bakery.Shell.BakeryFeedbackHooks.ShowMessageStamp(
+                "feedback.positive_only", Fatcat.Slothy.Bakery.Shell.BakeryFeedbackHooks.PositiveOnlyFallback,
+                midPosition != null ? midPosition.position : Vector3.zero);
+            ClearInputField();
+            SoundManager.Instance?.Run_SFX(SoundManager.SoundType.Wrong);
         }
 
         private void RejectAnswer()

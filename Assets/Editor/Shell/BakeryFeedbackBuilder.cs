@@ -29,6 +29,8 @@ namespace FatCat.Slothy.Tools
             ("feedback.streak", "¡Racha ×{0}!", "Streak ×{0}!"),
             ("feedback.right", "¡Muy bien!", "Well done!"),
             ("feedback.try_again", "¡Inténtalo otra vez!", "Try again!"),
+            ("feedback.positive_only", Fatcat.Slothy.Bakery.Shell.BakeryFeedbackHooks.PositiveOnlyFallback,
+                "Use numbers greater than 0, even if the answer is right: we count things that exist, and there are no negative things."),
             ("feedback.title", "¡Muy bien!", "Well done!"),
             ("feedback.no_mistakes", "Sin errores", "No mistakes"),
             ("feedback.one_mistake", "1 error", "1 mistake"),
@@ -245,6 +247,21 @@ namespace FatCat.Slothy.Tools
             EditorUtility.SetDirty(collection.SharedData);
         }
 
+        static void AddMissingTexts()
+        {
+            var collection = LocalizationEditorSettings.GetStringTableCollection("BakeryShell");
+            if (collection == null) return;
+            foreach (var table in collection.StringTables)
+            {
+                bool es = table.LocaleIdentifier.Code.StartsWith("es", StringComparison.OrdinalIgnoreCase);
+                foreach (var (key, esText, enText) in Texts)
+                    if (table.GetEntry(key) == null)
+                        table.AddEntry(key, es ? esText : enText);
+                EditorUtility.SetDirty(table);
+            }
+            EditorUtility.SetDirty(collection.SharedData);
+        }
+
         static Sprite Icon(string name, Func<float, float, float> coverage, bool outline = false)
         {
             const int size = 128;
@@ -374,6 +391,21 @@ namespace FatCat.Slothy.Tools
             x.raycastTarget = false;
             x.textWrappingMode = TextWrappingModes.NoWrap;
             return x;
+        }
+
+        /// <summary>Only the feedback strings that are still missing (all six languages), without rebuilding the
+        /// prefab and without overwriting entries other builders own (BakeryMinigameTextLocalizer also writes
+        /// feedback.right and feedback.try_again).</summary>
+        public static void AddTextsCi()
+        {
+            try
+            {
+                AddMissingTexts();
+                BakerySixLanguageInstaller.EnsureSixLanguages();
+                AssetDatabase.SaveAssets();
+                EditorApplication.Exit(0);
+            }
+            catch (Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
         }
 
         public static void RunCi()

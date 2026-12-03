@@ -1,3 +1,17 @@
+## 2026-12-02 — MG3: solo fracciones mayores que 0 (Claude)
+
+FastTask `00682661-0cb2-4278-872e-67ef0f2198a3` → `testing`.
+
+- **Decisión del propietario:** en MG3 solo cuentan fracciones mayores que 0, porque hablamos de objetos que existen (puede haber 0, pero no negativos). Una respuesta con 0 o negativa se rechaza con su propio mensaje y **no cuenta como error**.
+- **Código:**
+  - `Minigame3_B.Evaluate` devuelve `Invalid`, `NotPositive`, `Wrong` o `Right`; `RejectNotPositive` muestra el mensaje, vacía el campo y no llama a `RecordAnswer`.
+  - `BakeryFeedbackHooks.ShowMessageStamp` muestra un sello con texto propio.
+- **Texto `feedback.positive_only`** en 6 idiomas:
+  - ES/EN en `BakeryFeedbackBuilder.Texts`; FR/IT/DE/PT en `BakerySixLanguageInstaller`.
+  - Se escribió con `BakeryFeedbackBuilder.AddTextsCi`, que solo agrega claves que faltan. Una primera versión reescribía `feedback.right` y `feedback.try_again` con los valores de este builder (distintos de los de `BakeryMinigameTextLocalizer`); se restauraron las tablas desde `HEAD` y se corrigió el método. El diff final de tablas son solo inserciones.
+- **Validación:** suite EditMode completa con 41 pruebas: 40 aprobadas, 0 fallidas, 1 omitida (`StoreCapture`). 0 `error CS`. Prueba nueva: `Mg3_OnlyFractionsGreaterThanZeroCount`.
+- **Pendiente:** ver el mensaje en dispositivo (en batch el sello no se dibuja) y comprobar que cabe en la burbuja en ES, FR y DE a 16:9 y 20:9. Sin build.
+
 ## 2026-12-02 — Caracterización Sakurai fase 2: validación (Claude)
 
 FastTask `5a07d42c-7ec8-4cd3-bd74-426753f34886` → `done`.

@@ -57,6 +57,15 @@
       "createdAt": "2026-12-02T18:07:49-05:00",
       "updatedAt": "2026-12-02T19:50:50-05:00",
       "description": "Actualizar documentación y fijar comportamiento actual con tests EditMode sin modificar reglas de juego; ejecutar suite completa Unity y conservar preferencias.\n2026-12-02T18:10:12-05:00 — Cambios preparados; compilación y suites pendientes: Unity batch de Bakery no conectó con LicensingClient en el sandbox y se interrumpió antes de ejecutar tests. Preferencias respaldadas y restauradas; no se hicieron builds ni subidas. Ver handoff.\n2026-12-02T19:50:50-05:00 — Validado por Claude (Unity 6000.6.0f1 batch, EditMode; LicensingClient conectó sin cambios de licencia). Corrida 1: 30 total, 28 aprobadas, 1 fallida, 1 omitida (StoreCapture sin FATCAT_STORE_CAPTURE_DIR); 0 'error CS'. El fallo era de la prueba: la tabla de MG3 suponía relaciones excluyentes, pero hoy 33/99 contra el objetivo autorado 0.333333333333333 es a la vez 'igual' (tolerancia 1e-4) y 'mayor'. Se ajustó la tabla para fijar ese comportamiento real (ninguna ronda autorada pide 'mayor que 1/3'); el juego no se tocó. Corrida 2: 30 total, 29 aprobadas, 0 fallidas, 1 omitida; 0 'error CS'. Extracción MatchesQuestion revisada: idéntica a la expresión original. link.xml y .meta de Addressables borrados por Unity se recrearon desde HEAD; grupos de Addressables intactos. Preferencias respaldadas y restauradas. Sin builds ni subidas. Sync FastTask cloud no disponible."
+    },
+    {
+      "id": "00682661-0cb2-4278-872e-67ef0f2198a3",
+      "title": "MG3: solo fracciones mayores que 0, con mensaje de objetos que existen",
+      "status": "testing",
+      "createdAt": "2026-12-02T21:07:21-05:00",
+      "updatedAt": "2026-12-02T21:07:21-05:00",
+      "description": "Decisión del propietario 2026-12-02: en MG3 solo cuentan fracciones mayores que 0 (hablamos de objetos que existen; puede haber 0 objetos pero no negativos). Una respuesta con numerador o denominador 0 o negativo se rechaza con el mensaje feedback.positive_only ('Usa números mayores que 0, aunque la respuesta sea correcta: contamos cosas que existen y no hay cosas negativas.'), en 6 idiomas, y NO cuenta como respuesta incorrecta (decisión del propietario). Minigame3_B.Evaluate (Invalid/NotPositive/Wrong/Right) + RejectNotPositive; BakeryFeedbackHooks.ShowMessageStamp. Textos: BakeryFeedbackBuilder.Texts (es/en) y BakerySixLanguageInstaller (fr/it/de/pt), escritos con BakeryFeedbackBuilder.AddTextsCi (solo agrega claves faltantes). Validación 2026-12-02T21:07:21-05:00: suite EditMode completa 41 total, 40 aprobadas, 0 fallidas, 1 omitida (StoreCapture), 0 'error CS'; test Mg3_OnlyFractionsGreaterThanZeroCount. Pendiente: ver el mensaje en dispositivo (el sello no se renderiza en batch) y comprobar que el texto cabe en la burbuja en ES/FR/DE a 16:9 y 20:9. Sin build.",
+      "handoffPath": "SLOTHY_SYSTEMS_HANDOFF_2026-10-17.md"
     }
   ]
 }
