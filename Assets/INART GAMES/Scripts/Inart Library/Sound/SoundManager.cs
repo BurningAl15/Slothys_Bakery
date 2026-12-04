@@ -111,7 +111,13 @@ namespace INART.SlothyBakery.SoundManager
 
             if (_sfxCache != null && _sfxCache.TryGetValue(soundName.ToLower(), out var clip) && clip != null)
             {
-                if (sfxSource != null) sfxSource.PlayOneShot(clip);
+                if (sfxSource != null)
+                {
+                    sfxSource.pitch = soundName.Equals("success", System.StringComparison.OrdinalIgnoreCase)
+                        ? 1f + Mathf.Clamp(FatCat.Feedback.FeedbackStamp.CurrentStreak - 1, 0, 5) * 0.05f
+                        : 1f;
+                    sfxSource.PlayOneShot(clip);
+                }
             }
             else
             {
@@ -131,6 +137,17 @@ namespace INART.SlothyBakery.SoundManager
                 SoundType.Selection2 => "selection2",
                 _                    => null
             });
+        }
+
+        /// <summary>End-card star chime with ascending pitch per star (0-based).</summary>
+        public void Run_Star(int index)
+        {
+            if (_sfxCache == null) Initialize();
+            if (_sfxCache != null && _sfxCache.TryGetValue("success", out var clip) && clip != null && sfxSource != null)
+            {
+                sfxSource.pitch = 1f + Mathf.Clamp(index, 0, 2) * 0.08f;
+                sfxSource.PlayOneShot(clip);
+            }
         }
 
         // ── IAudioService — Music ─────────────────────────────────────────────

@@ -106,6 +106,8 @@ namespace FatCat.Feedback
             Instance.Burst(Instance.ScreenToCanvas(screen), count, 1f);
         }
 
+        public static int CurrentStreak => instance != null ? instance.streak : 0;
+
         public static void ResetStreak() { if (instance != null) instance.streak = 0; }
 
         // ---- play -------------------------------------------------------------------------------------------
@@ -117,16 +119,20 @@ namespace FatCat.Feedback
             streak = right ? streak + 1 : 0;
             float hold = right ? rightHold : wrongHold;
 
-            // Stamp: lands from big and tilted, settles, then fades.
+            // Keep the badge compact and offset from the answer while staying on screen.
             badge.DOKill(); badge.gameObject.SetActive(true);
-            badge.anchoredPosition = at + new Vector2(48f, 48f);
+            var bounds = ((RectTransform)badge.parent).rect;
+            var position = at + new Vector2(100f, 80f);
+            badge.anchoredPosition = new Vector2(
+                Mathf.Clamp(position.x, bounds.xMin + 40f, bounds.xMax - 40f),
+                Mathf.Clamp(position.y, bounds.yMin + 40f, bounds.yMax - 40f));
             badgeBackground.color = right ? rightColor : wrongColor;
             badgeIcon.sprite = right ? rightIcon : wrongIcon;
-            badge.localScale = Vector3.one * 2.2f; badge.localRotation = Quaternion.Euler(0, 0, -25f);
+            badge.localScale = Vector3.one * 0.9f; badge.localRotation = Quaternion.Euler(0, 0, -25f);
             var bg = badge.GetComponent<CanvasGroup>(); bg.alpha = 0f;
             DOTween.Sequence().SetTarget(this)
                 .Append(bg.FxFade(1f, 0.12f))
-                .Join(badge.DOScale(1f, 0.42f).SetEase(Ease.OutBack))
+                .Join(badge.DOScale(0.62f, 0.42f).SetEase(Ease.OutBack))
                 .Join(badge.DOLocalRotate(Vector3.zero, 0.42f).SetEase(Ease.OutBack))
                 .AppendInterval(hold - 0.6f)
                 .Append(bg.FxFade(0f, 0.25f))

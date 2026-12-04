@@ -20,7 +20,7 @@ namespace Fatcat.Slothy.Bakery.Shell
             {
                 FatcatHaptics.PlayLightImpact();
             };
-            FeedbackCelebration.StarSound = _ => SoundManager.Instance?.Run_SFX(SoundManager.SoundType.Success);
+            FeedbackCelebration.StarSound = i => SoundManager.Instance?.Run_Star(i);
         }
 
         /// <summary>Central answer haptic path; called by BakerySession so all three games use the same feedback.</summary>

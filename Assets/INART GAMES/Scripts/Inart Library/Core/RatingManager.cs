@@ -86,8 +86,9 @@ namespace INART.SlothyBakery.Rating
             int completions  = PlayerPrefs.GetInt(AnalyticsManager.Keys.COMPLETIONS_COUNT, 0);
             int lastPrompted = PlayerPrefs.GetInt(KEY_LAST_PROMPTED, 0);
 
-            bool shouldShow = completions >= completionsBeforePrompt
-                           && (completions - lastPrompted) >= completionsBeforePrompt;
+            // Prompt on the 1st full completion (peak joy), then every `completionsBeforePrompt` completions if "Later".
+            bool shouldShow = (completions == 1 && lastPrompted == 0)
+                           || (completions >= completionsBeforePrompt && (completions - lastPrompted) >= completionsBeforePrompt);
 
             GameLogger.Log(
                 $"RatingManager: completions={completions}, threshold={completionsBeforePrompt}, show={shouldShow}",
@@ -157,15 +158,11 @@ namespace INART.SlothyBakery.Rating
 
         private void OpenStore()
         {
-#if UNITY_IOS
-            string url = appStoreUrl;
-#else
-            string url = playStoreUrl;
-#endif
-            if (!string.IsNullOrEmpty(url))
-                Application.OpenURL(url);
-            else
-                GameLogger.Warning("RatingManager: no store URL configured.", LogCategory.System);
+            // Kids' stores require a parental gate before opening external store URLs.
+            Fatcat.Slothy.Bakery.Shell.BakeryParentalGate.Ask(() =>
+                FatCat.Mobile.StoreReview.OpenWriteReview(
+                    Fatcat.Slothy.Bakery.Shell.BakerySettingsBackend.AppStoreId,
+                    Application.identifier));
         }
 
         // ── Localization helpers ───────────────────────────────────────────────
