@@ -30,10 +30,28 @@ namespace Fatcat.Slothy.Bakery.Tests
         private const string MainScreenPath = "Assets/INART GAMES/Scenes/1. Main Screen.unity";
         private const string MidStory = "{\"unlockedState\":1,\"completions\":1,\"lastPlayedUtc\":\"2026-11-24T00:00:00Z\",\"currentRoundIndex\":2,\"currentSceneName\":\"3. Minigame2\"}";
         private static readonly BindingFlags PrivateInst = BindingFlags.Instance | BindingFlags.NonPublic;
-        private static readonly (int w, int h, string tag)[] StoreSizes =
+        // Mac App Store takes 16:10 (2880x1800); itch.io / the web page take 16:9 (owner 2026-12-05: macOS + WebGL).
+        private static readonly (int w, int h, string tag)[] AllStoreSizes =
         {
             (1920, 1080, "play-phone"), (2560, 1600, "play-tablet"), (2868, 1320, "iphone-6.9"), (2752, 2064, "ipad-13"),
+            (2880, 1800, "mac-16x10"), (1920, 1080, "web-16x9"),
         };
+
+        /// <summary>FATCAT_STORE_SIZES = comma-separated tags (e.g. "mac-16x10,web-16x9"); empty = the mobile set.</summary>
+        private static (int w, int h, string tag)[] StoreSizes
+        {
+            get
+            {
+                string only = Environment.GetEnvironmentVariable("FATCAT_STORE_SIZES");
+                var wanted = string.IsNullOrEmpty(only)
+                    ? new[] { "play-phone", "play-tablet", "iphone-6.9", "ipad-13" }
+                    : only.Split(',');
+                var list = new List<(int w, int h, string tag)>();
+                foreach (var s in AllStoreSizes)
+                    if (Array.IndexOf(wanted, s.tag) >= 0) list.Add(s);
+                return list.ToArray();
+            }
+        }
 
         [TearDown]
         public void TearDown()
@@ -77,6 +95,15 @@ namespace Fatcat.Slothy.Bakery.Tests
             string dir = Environment.GetEnvironmentVariable("FATCAT_STORE_CAPTURE_DIR");
             string tag = (Environment.GetEnvironmentVariable("FATCAT_CAPTURE_LOCALE") ?? "es").ToLowerInvariant();
 
+            // Desktop/web listings show what a Mac or web player sees (owner 2026-12-05: no Google Play games there).
+            string sizesForStore = Environment.GetEnvironmentVariable("FATCAT_STORE_SIZES") ?? "";
+            if (sizesForStore.Contains("mac-") || sizesForStore.Contains("web-"))
+            {
+                FatCat.CrossPromo.CrossPromo.Override = FatCat.CrossPromo.StorePlatform.Mac;
+                foreach (var shelf in Object.FindObjectsByType<Fatcat.Slothy.Bakery.Shell.BakeryFriendsShelf>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+                { shelf.gameObject.SetActive(false); shelf.gameObject.SetActive(true); }
+                yield return new WaitForSecondsRealtime(1.2f);
+            }
             Capture(dir, $"{tag}_home");
             var modes = Object.FindAnyObjectByType<BakeryModesView>(FindObjectsInactive.Include);
             Assert.IsNotNull(modes);
@@ -124,6 +151,7 @@ namespace Fatcat.Slothy.Bakery.Tests
 
             // The final scene renders empty off screen (as in Pizza); it is left out of the store set.
 
+            FatCat.CrossPromo.CrossPromo.Override = null;
             yield return new ExitPlayMode();
             BakeryTestPrefsScope.RestoreProfile();
         }
