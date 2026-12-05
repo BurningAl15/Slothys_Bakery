@@ -54,6 +54,8 @@ namespace Fatcat.Slothy.Bakery.Shell
                 _instance.ConfigureActions(
                     name => SavedName = name,
                     saving => BakeryParentalGate.Ask(() => CaptureAndShare(saving)));
+                // Desktop has no share sheet: only Save, which downloads the diploma (owner 2026-12-05).
+                _instance.SetShareAvailable(FatCat.Mobile.FatcatFeatures.Supports(FatCat.Mobile.FatcatFeatures.ShareImage));
             }
 
             _instance.Open(BuildData());
