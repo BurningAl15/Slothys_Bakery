@@ -13,6 +13,18 @@
       "commit": "2b87b75 plus uncommitted project state and version bump",
       "build": "Unity iOS export and signed Xcode archive succeeded; IPA uploaded.",
       "storeStatus": "Apple API confirma VALID y asignación al grupo interno Test. QA en dispositivo pendiente."
+    },
+    {
+      "id": "072179fa-a795-438c-8c7b-275b589a4a99",
+      "platform": "macos",
+      "number": "1.0.24",
+      "uploadRequested": false,
+      "status": "built_local",
+      "source": "scripts/unity-build.sh slothys-bakery macos --output Builds/Cli/macOS-Review-20261205/SlothysBakery",
+      "createdAt": "2026-12-05T15:59:00-05:00",
+      "commit": "c2b0f90 plus uncommitted project/build state",
+      "build": "Local arm64 .app, 155 MB, Unity 6000.6.0f1, 0 errors / 31 warnings; no version bump.",
+      "storeStatus": "Not uploaded. Local review build only; Mac App Store archive/signing/export and device QA remain pending."
     }
   ]
 }

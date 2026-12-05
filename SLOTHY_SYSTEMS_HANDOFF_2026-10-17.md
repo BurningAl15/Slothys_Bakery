@@ -1,3 +1,13 @@
+## 2026-12-05 (tarde) — Builds locales macOS de Slothy
+
+- **Café:** `scripts/unity-build.sh slothys-cafe macos --output Builds/Cli/macOS-Review-20261205/SlothysCafe` terminó OK; versión 1.0.44, arm64, 238 MB, 0 errores / 8 warnings. Unity Xcode universal project generado; `xcodebuild archive` OK, pero `xcodebuild -exportArchive` falló por `Cloud signing permission error`, falta de `Mac Installer Distribution` y profile para `com.FatCatGameStudio.SlothysCafe`. No hubo upload.
+- **Bakery:** build local OK; 1.0.24, arm64, 155 MB, 0 errores / 31 warnings.
+- **Pizza Master:** build local OK; 1.0.37, arm64, 160 MB, 0 errores / 24 warnings.
+- Apps para revisión local: `SlothysCafe/Builds/Cli/macOS-Review-20261205/SlothysCafe.app`, `SlothysBakery/Builds/Cli/macOS-Review-20261205/SlothysBakery.app`, `SlothysPizzaMaster/Builds/Cli/macOS-Review-20261205/PizzaMaster.app`. No son binarios de Mac App Store ni universal; no se subieron.
+- **Estado de destinos:** Android Internal y TestFlight son los únicos uploads aceptados hoy (Café 1.0.44/49 y 1.0.44/18; Bakery 1.0.24/28 y 1.0.24/18; Pizza 1.0.37/38 y 1.0.37/29). WebGL local, sin publicación itch; macOS local, sin upload a Mac App Store. Procesamiento/testers y QA físico de móvil no verificados.
+- Logs Unity: `logs/unity-build/slothys-{cafe,bakery,pizza-master}-macos-app-20261205-*.log`; archive/export Café: `logs/store-upload/slothys-cafe-macos-testflight-20261205-153457.log`.
+- **Siguiente:** solicitar/crear en Xcode la firma de Mac App Store (certificado Mac Installer Distribution, perfil y autorización de firma automática); luego reintentar exportación para los tres. Antes, revisar las tres apps localmente, incluida la ubicación/contraste del botón Salir.
+
 ## 2026-12-05 (continuación) — Smoke WebGL y release (Codex)
 
 Bakery Android 1.0.24 (28) carga aceptada por Google Play Internal; iOS 1.0.24 (18) aceptada por App Store Connect/TestFlight. Logs en `logs/store-upload/slothys-bakery-*-20261205-131*.log`. No verificados procesamiento/testers ni QA físico. WebGL nuevo: sonda headless 60 s registrada sin excepciones ni Addressables síncronos; smoke visual de navegador confirmó la carga del selector de idioma. No se completó interacción por limitación de control del canvas. Capturas macOS/web EN/ES (10 por set; 2880×1800 y 1920×1080) están en `store-listings/2026-12-05`; no hay carga confirmada. Sin itch ni Mac App Store.
