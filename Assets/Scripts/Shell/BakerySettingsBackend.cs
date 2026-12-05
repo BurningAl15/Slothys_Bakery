@@ -85,8 +85,9 @@ namespace Fatcat.Slothy.Bakery.Shell
             }
         }
 
-        public override string GetChoice(string id) => null;
-        public override void SetChoice(string id, string value) { }
+        // Display settings (owner 2026-12-05) are shared across the Slothy games in com.fatcat.mobile.
+        public override string GetChoice(string id) => FatCat.Mobile.FatcatDisplay.Handles(id) ? FatCat.Mobile.FatcatDisplay.Get(id) : null;
+        public override void SetChoice(string id, string value) { if (FatCat.Mobile.FatcatDisplay.Handles(id)) FatCat.Mobile.FatcatDisplay.Set(id, value); }
 
         public override void OnShortcut(string id)
         {

@@ -26,6 +26,9 @@ MonoBehaviour:
     iosAppId: 
     androidUrl: 
     iosUrl: 
+    webUrl: https://fatcatgamestudio.itch.io/slothys-bakery
+    macUrl: 
+    pcUrl: 
     order: 0
     hidden: 0
   - id: mix2word
@@ -41,6 +44,9 @@ MonoBehaviour:
     iosAppId: 
     androidUrl: 
     iosUrl: 
+    webUrl: 
+    macUrl: 
+    pcUrl: 
     order: 1
     hidden: 0
   - id: pig-year-food-fight
@@ -56,6 +62,9 @@ MonoBehaviour:
     iosAppId: 
     androidUrl: 
     iosUrl: 
+    webUrl: 
+    macUrl: 
+    pcUrl: 
     order: 2
     hidden: 0
   - id: slothys-pizza-master
@@ -71,6 +80,9 @@ MonoBehaviour:
     iosAppId: 
     androidUrl: 
     iosUrl: 
+    webUrl: https://fatcatgamestudio.itch.io/pizza-master
+    macUrl: 
+    pcUrl: 
     order: 3
     hidden: 0
   - id: slothys-cafe
@@ -86,6 +98,9 @@ MonoBehaviour:
     iosAppId: 
     androidUrl: 
     iosUrl: 
+    webUrl: https://fatcatgamestudio.itch.io/slothys-cafe
+    macUrl: 
+    pcUrl: 
     order: 4
     hidden: 0
   - id: lazy-lovers
@@ -101,6 +116,9 @@ MonoBehaviour:
     iosAppId: 
     androidUrl: 
     iosUrl: 
+    webUrl: 
+    macUrl: 
+    pcUrl: 
     order: 5
     hidden: 0
   - id: match-the-runes
@@ -116,8 +134,12 @@ MonoBehaviour:
     iosAppId: 
     androidUrl: 
     iosUrl: 
+    webUrl: 
+    macUrl: 
+    pcUrl: 
     order: 6
     hidden: 0
   playDeveloperName: FatCat Game Studio
   appStoreDeveloperId: 
+  webDeveloperUrl: https://fatcatgamestudio.itch.io
   remoteCatalogUrl: https://fatcat-app-registry.vercel.app/games.json

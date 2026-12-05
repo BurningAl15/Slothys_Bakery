@@ -602,6 +602,50 @@ MonoBehaviour:
     m_Localized: "Usa numeri maggiori di 0, anche se la risposta \xE8 giusta: contiamo cose che esistono, e non esistono cose negative."
     m_Metadata:
       m_Items: []
+  - m_Id: 3762870570442752
+    m_Localized: Schermo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385792
+    m_Localized: "Qualit\xE0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385793
+    m_Localized: Risparmio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385794
+    m_Localized: Normale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385795
+    m_Localized: Fluida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385796
+    m_Localized: Risoluzione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385797
+    m_Localized: Media
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385798
+    m_Localized: Alta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385799
+    m_Localized: "Modalit\xE0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385800
+    m_Localized: Schermo intero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385801
+    m_Localized: Finestra
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

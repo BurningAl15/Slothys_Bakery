@@ -600,6 +600,50 @@ MonoBehaviour:
     m_Localized: "Usa n\xFAmeros mayores que 0, aunque la respuesta sea correcta: contamos cosas que existen y no hay cosas negativas."
     m_Metadata:
       m_Items: []
+  - m_Id: 3762870570442752
+    m_Localized: Pantalla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385792
+    m_Localized: Calidad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385793
+    m_Localized: Ahorro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385794
+    m_Localized: Normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385795
+    m_Localized: Fluida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385796
+    m_Localized: "Resoluci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385797
+    m_Localized: Media
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385798
+    m_Localized: Alta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385799
+    m_Localized: Modo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385800
+    m_Localized: Completa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385801
+    m_Localized: Ventana
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

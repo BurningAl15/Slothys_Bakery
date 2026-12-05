@@ -598,6 +598,50 @@ MonoBehaviour:
     m_Localized: "Utilise des nombres plus grands que 0, m\xEAme si la r\xE9ponse est juste : on compte des choses qui existent, et il n'y a pas de choses n\xE9gatives."
     m_Metadata:
       m_Items: []
+  - m_Id: 3762870570442752
+    m_Localized: Affichage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385792
+    m_Localized: "Qualit\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385793
+    m_Localized: "\xC9co"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385794
+    m_Localized: Normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385795
+    m_Localized: Fluide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385796
+    m_Localized: "R\xE9solution"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385797
+    m_Localized: Moyenne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385798
+    m_Localized: Haute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385799
+    m_Localized: Mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385800
+    m_Localized: "Plein \xE9cran"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385801
+    m_Localized: "Fen\xEAtre"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

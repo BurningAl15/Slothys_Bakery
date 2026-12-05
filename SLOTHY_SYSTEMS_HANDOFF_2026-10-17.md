@@ -1,3 +1,25 @@
+## 2026-12-05 — Actualización multiplataforma (Claude)
+
+FastTask `684155e7-7ede-4802-b83e-76cef01754c4` → `testing`.
+
+Pedido del propietario 2026-12-05 para la actualización Android/iOS/macOS/WebGL. (1) Recomendados por plataforma: com.fatcat.mobile 0.5.0 agrega StorePlatform Mac/Pc/Web; Mac y PC muestran el enlace de escritorio del registro o la versión web (itch.io), WebGL la web, nunca Google Play fuera de Android; catálogo local con enlaces itch.io. (2) Ajustes > Pantalla: Calidad (Ahorro 30 fps / Normal 60 / Fluida = refresco) en todas, Resolución (75 %/100 %) en móvil, Modo (pantalla completa/ventana) en escritorio; FatcatDisplay en com.fatcat.mobile; FatcatImmersive ya no fuerza pantalla completa en escritorio. (3) Botón de salir (trabajo previo de Codex para macOS, sin commitear, se incluyó): ahora macOS/Windows/Linux y Android, no en WebGL ni iOS (Apple no permite que la app se cierre sola); en Android se aparta del notch. Validación: suite EditMode 42 total, 41 aprobadas, 0 fallidas, 1 omitida, 0 'error CS'; DisplaySettingsPlayTests aprobada; capturas revisadas. Pendiente: build, capturas de ficha macOS/WebGL y QA en dispositivo.
+
+## 2026-12-04 — Centrado del botón de salida
+
+Se centró el texto del botón en el inicio; en Pizza se aumentó el contraste de la X. Builder y build local de desarrollo terminaron sin errores; falta revisión visual de esta nueva versión. El propietario confirmó que la versión anterior del botón funcionaba. Ver docs/AI_HANDOFF.md para rutas y estado.
+
+## 2026-12-04 — Salida visible en el inicio
+
+Por corrección del propietario, el botón de salida macOS se movió desde Ajustes a la esquina superior izquierda del inicio. Builder y build local de desarrollo sin errores; la prueba visual y de clic sigue pendiente. Ver docs/AI_HANDOFF.md para rutas y riesgos.
+
+## 2026-12-04 — Salida macOS (en prueba)
+
+Botón localizado añadido al constructor de Ajustes, solo activo en macOS. Build desarrollo /tmp/SlothysBakery-MacQuit.app 1.0.22: éxito, 0 errores, 86 avisos. EditMode 40 aprobadas, 0 fallidas, 1 omitida. Unity 6000.6.0f1 compiló y ejecutó el builder sin errores CS. Falta verificar mediante clic real, revisar diffs extensos del prefab y escena y capturas 16:9/20:9. No se subió a tiendas. Unity volvió a alterar Addressables automáticamente; preservar los cambios previos y revisar antes de cualquier recuperación.
+
+## 2026-12-04 — WebGL / itch.io y feedback
+
+El build WebGL previo llega al selector de idioma; faltan ratón, guardado y funciones móviles. Café y Bakery registran excepción de Addressables síncrono; Bakery muestra promoción ajena a Slothy. Ninguna subida itch verificada. El feedback compacto requiere validación visual en 16:9 y 20:9. Las apps macOS existentes son arm64. Ver docs/AI_HANDOFF.md.
+
 ## 2026-12-02 — MG3: solo fracciones mayores que 0 (Claude)
 
 FastTask `00682661-0cb2-4278-872e-67ef0f2198a3` → `testing`.

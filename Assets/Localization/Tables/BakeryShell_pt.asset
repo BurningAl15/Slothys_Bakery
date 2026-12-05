@@ -600,6 +600,50 @@ MonoBehaviour:
     m_Localized: "Usa n\xFAmeros maiores que 0, mesmo que a resposta esteja certa: contamos coisas que existem, e n\xE3o h\xE1 coisas negativas."
     m_Metadata:
       m_Items: []
+  - m_Id: 3762870570442752
+    m_Localized: "Ecr\xE3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385792
+    m_Localized: Qualidade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385793
+    m_Localized: "Poupan\xE7a"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385794
+    m_Localized: Normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385795
+    m_Localized: Fluida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385796
+    m_Localized: "Resolu\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385797
+    m_Localized: "M\xE9dia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385798
+    m_Localized: Alta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385799
+    m_Localized: Modo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385800
+    m_Localized: "Ecr\xE3 inteiro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385801
+    m_Localized: Janela
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

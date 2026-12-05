@@ -67,6 +67,17 @@ namespace FatCat.Slothy.Tools
             ("settings.effects",      "Efectos",                   "Effects"),
             ("settings.game",         "Juego",                     "Game"),
             ("settings.vibration",    "Vibración",                 "Vibration"),
+            ("settings.display",      "Pantalla",                  "Display"),
+            ("display.quality",       "Calidad",                   "Quality"),
+            ("display.quality.battery", "Ahorro",                  "Saver"),
+            ("display.quality.normal",  "Normal",                  "Normal"),
+            ("display.quality.smooth",  "Fluida",                  "Smooth"),
+            ("display.resolution",    "Resolución",                "Resolution"),
+            ("display.resolution.medium", "Media",                 "Medium"),
+            ("display.resolution.full",   "Alta",                  "High"),
+            ("display.mode",          "Modo",                      "Mode"),
+            ("display.mode.fullscreen", "Completa",                "Fullscreen"),
+            ("display.mode.window",   "Ventana",                   "Window"),
             ("settings.reminders",    "Recordatorio diario",       "Daily reminder"),
             ("settings.language",     "Idioma",                    "Language"),
             ("settings.change",       "Cambiar",                   "Change"),
@@ -540,6 +551,40 @@ namespace FatCat.Slothy.Tools
             return slider;
         }
 
+        /// <summary>A label and two or three option pills; SettingsScreenView paints the selected one.</summary>
+        static Button[] ChoiceRow(Transform parent, string id, string key, params string[] optionKeys)
+        {
+            var row = RowBox(parent, "Choice_" + id, 48);
+            var label = Text(row, "Label", key, false, 17, Plum);
+            Size(label, -1, -1, 1);
+            var box = Node("Options", row);
+            Size(box.gameObject.AddComponent<LayoutElement>(), optionKeys.Length * 74 + (optionKeys.Length - 1) * 4, 32);
+            Row(box, 4, null, TextAnchor.MiddleRight);
+            var buttons = new Button[optionKeys.Length];
+            for (int i = 0; i < optionKeys.Length; i++)
+            {
+                var b = Node("Option_" + i, box);
+                var img = Paint(b, new Color(1f, 1f, 1f, 0f), rounded, true, 3f);
+                Size(img, 74, 30);
+                var btn = MakeButton(b.gameObject, img);
+                btn.transition = Selectable.Transition.None;
+                var t = Text(b, "Label", optionKeys[i], false, 14, Plum, TextAlignmentOptions.Center);
+                Stretch((RectTransform)t.transform, 4, 4, 2, 2);
+                buttons[i] = btn;
+            }
+            row.gameObject.AddComponent<FatCat.Mobile.FatcatDisplayRow>().SettingId = id;
+            return buttons;
+        }
+
+        static void SetChoiceBinding(SerializedProperty p, string id, Button[] options, params string[] values)
+        {
+            p.FindPropertyRelative("id").stringValue = id;
+            var o = p.FindPropertyRelative("options"); o.arraySize = options.Length;
+            for (int i = 0; i < options.Length; i++) o.GetArrayElementAtIndex(i).objectReferenceValue = options[i];
+            var v = p.FindPropertyRelative("values"); v.arraySize = values.Length;
+            for (int i = 0; i < values.Length; i++) v.GetArrayElementAtIndex(i).stringValue = values[i];
+        }
+
         static (Toggle toggle, RectTransform knob, Image track) SwitchRow(Transform parent, string id, string key)
         {
             var row = RowBox(parent, "Switch_" + id, 48);
@@ -637,6 +682,11 @@ namespace FatCat.Slothy.Tools
 
             var progressBtn = BuildTopCircleAction(root, "HomeProgressButton", -108f, iconProgress, "home.progress");
             var soundBtn    = BuildTopCircleAction(root, "SoundBtn",            -20f, iconGear,     "home.settings");
+            var macQuit = Tile(root, null);
+            macQuit.name = "MacQuitButton";
+            Place((RectTransform)macQuit.transform, new Vector2(0, 1), new Vector2(150, 42), new Vector2(18, -16));
+            macQuit.GetComponentInChildren<TextMeshProUGUI>().alignment = TextAlignmentOptions.Center;
+            macQuit.gameObject.AddComponent<BakeryMacQuitButton>();
             var homeDock = BuildHomeModesDock(root);
             var picker = BuildLanguagePicker(root);
             var modesView = BuildModesAndModals(root, homeDock, progressBtn);
@@ -780,7 +830,7 @@ namespace FatCat.Slothy.Tools
             dim.raycastTarget = true;
             var group = s.gameObject.AddComponent<CanvasGroup>();
 
-            var card = Card(s, new Vector2(820, 456), -10);
+            var card = Card(s, new Vector2(820, 640), -10); // taller for the Display section (owner 2026-12-05)
             HeaderPill(card, "settings.title", 340, -20);
 
             var close = CloseButton(card);
@@ -804,6 +854,12 @@ namespace FatCat.Slothy.Tools
             Section(left, "settings.game");
             var vib = SwitchRow(left, "vibration", "settings.vibration");
             var rem = SwitchRow(left, "reminders",  "settings.reminders");
+
+            // Owner 2026-12-05: display settings; each row hides itself where FatcatDisplay does not support it.
+            Section(left, "settings.display");
+            var qualityOpts    = ChoiceRow(left, FatCat.Mobile.FatcatDisplay.Quality, "display.quality", "display.quality.battery", "display.quality.normal", "display.quality.smooth");
+            var resolutionOpts = ChoiceRow(left, FatCat.Mobile.FatcatDisplay.Resolution, "display.resolution", "display.resolution.medium", "display.resolution.full");
+            var modeOpts       = ChoiceRow(left, FatCat.Mobile.FatcatDisplay.Mode, "display.mode", "display.mode.fullscreen", "display.mode.window");
 
             // Right column: Language + More
             Section(right, "settings.language");
@@ -874,6 +930,12 @@ namespace FatCat.Slothy.Tools
             switches.arraySize = 2;
             SetSwitchBinding(switches.GetArrayElementAtIndex(0), "vibration", vib.toggle, vib.knob, vib.track);
             SetSwitchBinding(switches.GetArrayElementAtIndex(1), "reminders", rem.toggle, rem.knob, rem.track);
+
+            var choices = vs.FindProperty("choices");
+            choices.arraySize = 3;
+            SetChoiceBinding(choices.GetArrayElementAtIndex(0), FatCat.Mobile.FatcatDisplay.Quality, qualityOpts, FatCat.Mobile.FatcatDisplay.Battery, FatCat.Mobile.FatcatDisplay.Normal, FatCat.Mobile.FatcatDisplay.Smooth);
+            SetChoiceBinding(choices.GetArrayElementAtIndex(1), FatCat.Mobile.FatcatDisplay.Resolution, resolutionOpts, FatCat.Mobile.FatcatDisplay.Medium, FatCat.Mobile.FatcatDisplay.Full);
+            SetChoiceBinding(choices.GetArrayElementAtIndex(2), FatCat.Mobile.FatcatDisplay.Mode, modeOpts, FatCat.Mobile.FatcatDisplay.Fullscreen, FatCat.Mobile.FatcatDisplay.Window);
 
             var shortcuts = vs.FindProperty("shortcuts");
             shortcuts.arraySize = 6;

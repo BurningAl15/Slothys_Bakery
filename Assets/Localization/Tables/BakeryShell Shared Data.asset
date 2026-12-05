@@ -595,6 +595,50 @@ MonoBehaviour:
     m_Key: feedback.positive_only
     m_Metadata:
       m_Items: []
+  - m_Id: 3762870570442752
+    m_Key: settings.display
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385792
+    m_Key: display.quality
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385793
+    m_Key: display.quality.battery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385794
+    m_Key: display.quality.normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385795
+    m_Key: display.quality.smooth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385796
+    m_Key: display.resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385797
+    m_Key: display.resolution.medium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385798
+    m_Key: display.resolution.full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385799
+    m_Key: display.mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385800
+    m_Key: display.mode.fullscreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3762870612385801
+    m_Key: display.mode.window
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

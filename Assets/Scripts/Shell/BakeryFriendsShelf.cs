@@ -117,9 +117,8 @@ namespace Fatcat.Slothy.Bakery.Shell
                 return;
             }
 
-            var store = Application.platform == RuntimePlatform.IPhonePlayer
-                ? StorePlatform.AppStore
-                : StorePlatform.GooglePlay;
+            // Each player gets its own links (com.fatcat.mobile 0.5.0): Mac/PC/WebGL never show Google Play.
+            var store = CrossPromo.CurrentStore;
 
             var games = CrossPromo.Available(catalog, store)
                 .Where(g => g != null && g.icon != null)

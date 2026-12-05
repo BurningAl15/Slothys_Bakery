@@ -2,6 +2,22 @@
   "schemaVersion": 1,
   "tasks": [
     {
+      "id": "9e7ba356-cbd1-4fa4-9f9a-6436e3a020e6",
+      "title": "Botón de salida para macOS",
+      "status": "testing",
+      "createdAt": "2026-12-04T19:33:24-05:00",
+      "updatedAt": "2026-12-04T20:25:18-05:00",
+      "description": "Salida de macOS desde Ajustes, con localización y sin alterar móviles. Validar compilación y funcionamiento."
+    },
+    {
+      "id": "39898b91-befe-4fbc-9299-ddd439377fde",
+      "title": "Versión WebGL en itch.io",
+      "status": "testing",
+      "createdAt": "2026-12-04T15:45:00-05:00",
+      "updatedAt": "2026-12-04T15:45:00-05:00",
+      "description": "Build WebGL existente abre selector de idioma. Smoke interactivo, guardado y plataformas pendientes. Café/Bakery: excepción WebGL por carga Addressables síncrona; Bakery muestra promoción ajena a Slothy. Ninguna subida verificada; validar destino y sesión Butler antes de publicar."
+    },
+    {
       "id": "87dad55b-dc6d-47f3-91ac-ba8cacd96cb3",
       "title": "Iniciar el juego desde la escena compartida FatCat Studio Splash",
       "status": "testing",
@@ -65,6 +81,15 @@
       "createdAt": "2026-12-02T21:07:21-05:00",
       "updatedAt": "2026-12-02T21:07:21-05:00",
       "description": "Decisión del propietario 2026-12-02: en MG3 solo cuentan fracciones mayores que 0 (hablamos de objetos que existen; puede haber 0 objetos pero no negativos). Una respuesta con numerador o denominador 0 o negativo se rechaza con el mensaje feedback.positive_only ('Usa números mayores que 0, aunque la respuesta sea correcta: contamos cosas que existen y no hay cosas negativas.'), en 6 idiomas, y NO cuenta como respuesta incorrecta (decisión del propietario). Minigame3_B.Evaluate (Invalid/NotPositive/Wrong/Right) + RejectNotPositive; BakeryFeedbackHooks.ShowMessageStamp. Textos: BakeryFeedbackBuilder.Texts (es/en) y BakerySixLanguageInstaller (fr/it/de/pt), escritos con BakeryFeedbackBuilder.AddTextsCi (solo agrega claves faltantes). Validación 2026-12-02T21:07:21-05:00: suite EditMode completa 41 total, 40 aprobadas, 0 fallidas, 1 omitida (StoreCapture), 0 'error CS'; test Mg3_OnlyFractionsGreaterThanZeroCount. Pendiente: ver el mensaje en dispositivo (el sello no se renderiza en batch) y comprobar que el texto cabe en la burbuja en ES/FR/DE a 16:9 y 20:9. Sin build.",
+      "handoffPath": "SLOTHY_SYSTEMS_HANDOFF_2026-10-17.md"
+    },
+    {
+      "id": "684155e7-7ede-4802-b83e-76cef01754c4",
+      "title": "Actualización multiplataforma: recomendados por plataforma, ajustes de pantalla y botón de salir",
+      "status": "testing",
+      "createdAt": "2026-12-05T01:08:42-05:00",
+      "updatedAt": "2026-12-05T01:08:42-05:00",
+      "description": "Pedido del propietario 2026-12-05 para la actualización Android/iOS/macOS/WebGL. (1) Recomendados por plataforma: com.fatcat.mobile 0.5.0 agrega StorePlatform Mac/Pc/Web; Mac y PC muestran el enlace de escritorio del registro o la versión web (itch.io), WebGL la web, nunca Google Play fuera de Android; catálogo local con enlaces itch.io. (2) Ajustes > Pantalla: Calidad (Ahorro 30 fps / Normal 60 / Fluida = refresco) en todas, Resolución (75 %/100 %) en móvil, Modo (pantalla completa/ventana) en escritorio; FatcatDisplay en com.fatcat.mobile; FatcatImmersive ya no fuerza pantalla completa en escritorio. (3) Botón de salir (trabajo previo de Codex para macOS, sin commitear, se incluyó): ahora macOS/Windows/Linux y Android, no en WebGL ni iOS (Apple no permite que la app se cierre sola); en Android se aparta del notch. Validación: suite EditMode 42 total, 41 aprobadas, 0 fallidas, 1 omitida, 0 'error CS'; DisplaySettingsPlayTests aprobada; capturas revisadas. Pendiente: build, capturas de ficha macOS/WebGL y QA en dispositivo.",
       "handoffPath": "SLOTHY_SYSTEMS_HANDOFF_2026-10-17.md"
     }
   ]
