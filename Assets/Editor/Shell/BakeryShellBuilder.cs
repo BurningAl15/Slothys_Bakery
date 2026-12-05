@@ -1180,6 +1180,15 @@ namespace FatCat.Slothy.Tools
                 G("lazy-lovers",          "Snuggle Sloths",        "com.FatCatGameStudio.LazyLovers",     "Habilidad y equilibrio",     "Skill and balance",       "SnuggleSloths", 5),
                 G("match-the-runes",      "Memorama: Match the Runes", "com.FatCatGameStudio.MatchTheRunes", "Memoria y runas",        "Memory and runes",        "MatchTheRunes", 6),
             };
+            // Web versions (itch.io): what desktop and WebGL players see offline, before the registry loads (2026-12-05).
+            foreach (var game in catalog.games)
+            {
+                if (game == null) continue;
+                if (game.id == "slothys-bakery") game.webUrl = "https://fatcatgamestudio.itch.io/slothys-bakery";
+                else if (game.id == "slothys-pizza-master") game.webUrl = "https://fatcatgamestudio.itch.io/pizza-master";
+                else if (game.id == "slothys-cafe") game.webUrl = "https://fatcatgamestudio.itch.io/slothys-cafe";
+            }
+            catalog.webDeveloperUrl = "https://fatcatgamestudio.itch.io";
             catalog.playDeveloperName = "FatCat Game Studio";
             catalog.remoteCatalogUrl = "https://fatcat-app-registry.vercel.app/games.json";
             EditorUtility.SetDirty(catalog);
