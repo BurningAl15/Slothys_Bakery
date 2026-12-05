@@ -855,10 +855,9 @@ namespace FatCat.Slothy.Tools
             var vib = SwitchRow(left, "vibration", "settings.vibration");
             var rem = SwitchRow(left, "reminders",  "settings.reminders");
 
-            // Owner 2026-12-05: display settings; each row hides itself where FatcatDisplay does not support it.
-            Section(left, "settings.display");
+            // Owner 2026-12-05: display settings are for desktop players only; title and rows hide elsewhere.
+            Section(left, "settings.display").gameObject.AddComponent<FatCat.Mobile.FatcatDisplayRow>().SettingId = FatCat.Mobile.FatcatDisplay.Section;
             var qualityOpts    = ChoiceRow(left, FatCat.Mobile.FatcatDisplay.Quality, "display.quality", "display.quality.battery", "display.quality.normal", "display.quality.smooth");
-            var resolutionOpts = ChoiceRow(left, FatCat.Mobile.FatcatDisplay.Resolution, "display.resolution", "display.resolution.medium", "display.resolution.full");
             var modeOpts       = ChoiceRow(left, FatCat.Mobile.FatcatDisplay.Mode, "display.mode", "display.mode.fullscreen", "display.mode.window");
 
             // Right column: Language + More
@@ -932,10 +931,9 @@ namespace FatCat.Slothy.Tools
             SetSwitchBinding(switches.GetArrayElementAtIndex(1), "reminders", rem.toggle, rem.knob, rem.track);
 
             var choices = vs.FindProperty("choices");
-            choices.arraySize = 3;
+            choices.arraySize = 2;
             SetChoiceBinding(choices.GetArrayElementAtIndex(0), FatCat.Mobile.FatcatDisplay.Quality, qualityOpts, FatCat.Mobile.FatcatDisplay.Battery, FatCat.Mobile.FatcatDisplay.Normal, FatCat.Mobile.FatcatDisplay.Smooth);
-            SetChoiceBinding(choices.GetArrayElementAtIndex(1), FatCat.Mobile.FatcatDisplay.Resolution, resolutionOpts, FatCat.Mobile.FatcatDisplay.Medium, FatCat.Mobile.FatcatDisplay.Full);
-            SetChoiceBinding(choices.GetArrayElementAtIndex(2), FatCat.Mobile.FatcatDisplay.Mode, modeOpts, FatCat.Mobile.FatcatDisplay.Fullscreen, FatCat.Mobile.FatcatDisplay.Window);
+            SetChoiceBinding(choices.GetArrayElementAtIndex(1), FatCat.Mobile.FatcatDisplay.Mode, modeOpts, FatCat.Mobile.FatcatDisplay.Fullscreen, FatCat.Mobile.FatcatDisplay.Window);
 
             var shortcuts = vs.FindProperty("shortcuts");
             shortcuts.arraySize = 6;

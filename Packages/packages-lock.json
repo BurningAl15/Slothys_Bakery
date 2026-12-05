@@ -27,7 +27,7 @@
       }
     },
     "com.fatcat.mobile": {
-      "version": "file:../../SharedPackages/dist/com.fatcat.mobile-0.5.0.tgz",
+      "version": "file:../../SharedPackages/dist/com.fatcat.mobile-0.5.1.tgz",
       "depth": 0,
       "source": "local-tarball",
       "dependencies": {

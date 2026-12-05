@@ -11,8 +11,8 @@ using Object = UnityEngine.Object;
 
 namespace Fatcat.Slothy.Bakery.Tests
 {
-    /// <summary>Owner 2026-12-05: Settings has a Display section (quality everywhere, resolution on phones and
-    /// tablets, window mode on desktop). In the Editor every row shows; choices are saved through FatcatDisplay.
+    /// <summary>Owner 2026-12-05: Settings has a Display section for desktop players only (quality and window mode);
+    /// phones, tablets and WebGL hide it. In the Editor it shows; choices are saved through FatcatDisplay.
     /// With FATCAT_CAPTURE_DIR it saves the section at 16:9 and 20:9. No lambdas (EnterPlayMode).</summary>
     public class DisplaySettingsPlayTests
     {
@@ -37,7 +37,7 @@ namespace Fatcat.Slothy.Bakery.Tests
             view.Open();
             yield return Seconds(0.6f);
 
-            foreach (var id in new[] { FatcatDisplay.Quality, FatcatDisplay.Resolution, FatcatDisplay.Mode })
+            foreach (var id in new[] { FatcatDisplay.Quality, FatcatDisplay.Mode })
             {
                 var row = FindDeep(view.transform, "Choice_" + id);
                 Assert.IsNotNull(row, "settings has the " + id + " row");
