@@ -644,6 +644,22 @@ MonoBehaviour:
     m_Localized: Ventana
     m_Metadata:
       m_Items: []
+  - m_Id: 3997615950651392
+    m_Localized: "30 fps: gasta menos bater\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997615996788736
+    m_Localized: '60 fps: fluido y equilibrado'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997615996788737
+    m_Localized: "Lo m\xE1ximo de tu pantalla (hasta 120 fps)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997615996788738
+    m_Localized: "\xA1Enlace copiado! P\xE9galo donde quieras."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

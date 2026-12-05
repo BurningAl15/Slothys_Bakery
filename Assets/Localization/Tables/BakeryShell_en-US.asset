@@ -646,6 +646,22 @@ MonoBehaviour:
     m_Localized: Window
     m_Metadata:
       m_Items: []
+  - m_Id: 3997615950651392
+    m_Localized: '30 fps: uses less battery'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997615996788736
+    m_Localized: '60 fps: smooth and balanced'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997615996788737
+    m_Localized: Your screen's maximum (up to 120 fps)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997615996788738
+    m_Localized: Link copied! Paste it anywhere.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

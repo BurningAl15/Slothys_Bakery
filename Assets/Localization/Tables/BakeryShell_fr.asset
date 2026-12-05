@@ -642,6 +642,22 @@ MonoBehaviour:
     m_Localized: "Fen\xEAtre"
     m_Metadata:
       m_Items: []
+  - m_Id: 3997615950651392
+    m_Localized: '30 i/s : consomme moins de batterie'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997615996788736
+    m_Localized: "60 i/s : fluide et \xE9quilibr\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997615996788737
+    m_Localized: "Le maximum de ton \xE9cran (jusqu'\xE0 120 i/s)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997615996788738
+    m_Localized: "Lien copi\xE9 ! Colle-le o\xF9 tu veux."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

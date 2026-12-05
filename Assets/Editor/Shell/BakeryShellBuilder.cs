@@ -72,6 +72,10 @@ namespace FatCat.Slothy.Tools
             ("display.quality.battery", "Ahorro",                  "Saver"),
             ("display.quality.normal",  "Normal",                  "Normal"),
             ("display.quality.smooth",  "Fluida",                  "Smooth"),
+            ("display.quality.battery.hint", "30 fps: gasta menos batería", "30 fps: uses less battery"),
+            ("display.quality.normal.hint",  "60 fps: fluido y equilibrado", "60 fps: smooth and balanced"),
+            ("display.quality.smooth.hint",  "Lo máximo de tu pantalla (hasta 120 fps)", "Your screen's maximum (up to 120 fps)"),
+            ("share.copied",          "¡Enlace copiado! Pégalo donde quieras.", "Link copied! Paste it anywhere."),
             ("display.resolution",    "Resolución",                "Resolution"),
             ("display.resolution.medium", "Media",                 "Medium"),
             ("display.resolution.full",   "Alta",                  "High"),
@@ -585,6 +589,25 @@ namespace FatCat.Slothy.Tools
             for (int i = 0; i < values.Length; i++) v.GetArrayElementAtIndex(i).stringValue = values[i];
         }
 
+        /// <summary>One description per option under a choice row; FatcatChoiceCaption shows the option under the
+        /// mouse or the selected one (owner 2026-12-05: explain what each quality does).</summary>
+        static void ChoiceCaption(Transform parent, string id, Button[] options, string[] values, params string[] keys)
+        {
+            var holder = Node("Caption_" + id, parent);
+            Size(holder.gameObject.AddComponent<LayoutElement>(), -1, 20);
+            var captions = new GameObject[keys.Length];
+            for (int i = 0; i < keys.Length; i++)
+            {
+                var t = Text(holder, "Hint_" + i, keys[i], false, 14, PlumMuted, TextAlignmentOptions.Right);
+                t.fontStyle = FontStyles.Normal;
+                Stretch((RectTransform)t.transform, 10, 10);
+                captions[i] = t.gameObject;
+                t.gameObject.SetActive(i == 1);
+            }
+            holder.gameObject.AddComponent<FatCat.Mobile.FatcatChoiceCaption>().Configure(id, options, values, captions);
+            holder.gameObject.AddComponent<FatCat.Mobile.FatcatDisplayRow>().SettingId = id;
+        }
+
         static (Toggle toggle, RectTransform knob, Image track) SwitchRow(Transform parent, string id, string key)
         {
             var row = RowBox(parent, "Switch_" + id, 48);
@@ -830,7 +853,9 @@ namespace FatCat.Slothy.Tools
             dim.raycastTarget = true;
             var group = s.gameObject.AddComponent<CanvasGroup>();
 
-            var card = Card(s, new Vector2(820, 640), -10); // taller for the Display section (owner 2026-12-05)
+            // Phones show Game (vibration, reminder) and desktop shows Display instead, never both (com.fatcat.mobile
+            // 0.6.0), so the card fits either set; at 640 the Mac card was half empty and touched the top edge.
+            var card = Card(s, new Vector2(820, 490), -10);
             HeaderPill(card, "settings.title", 340, -20);
 
             var close = CloseButton(card);
@@ -851,13 +876,19 @@ namespace FatCat.Slothy.Tools
             Section(left, "settings.sound");
             var music   = VolumeRow(left, "music",   "settings.music",   iconMusic);
             var effects = VolumeRow(left, "effects", "settings.effects", iconSpeaker);
-            Section(left, "settings.game");
+            // Owner 2026-12-05: vibration and the daily reminder exist only on phones; the section hides with them.
+            Section(left, "settings.game").gameObject.AddComponent<FatCat.Mobile.FatcatDisplayRow>().SettingId = FatCat.Mobile.FatcatFeatures.GameSection;
             var vib = SwitchRow(left, "vibration", "settings.vibration");
+            vib.toggle.transform.parent.gameObject.AddComponent<FatCat.Mobile.FatcatDisplayRow>().SettingId = FatCat.Mobile.FatcatFeatures.Vibration;
             var rem = SwitchRow(left, "reminders",  "settings.reminders");
+            rem.toggle.transform.parent.gameObject.AddComponent<FatCat.Mobile.FatcatDisplayRow>().SettingId = FatCat.Mobile.FatcatFeatures.Reminders;
 
             // Owner 2026-12-05: display settings are for desktop players only; title and rows hide elsewhere.
             Section(left, "settings.display").gameObject.AddComponent<FatCat.Mobile.FatcatDisplayRow>().SettingId = FatCat.Mobile.FatcatDisplay.Section;
             var qualityOpts    = ChoiceRow(left, FatCat.Mobile.FatcatDisplay.Quality, "display.quality", "display.quality.battery", "display.quality.normal", "display.quality.smooth");
+            ChoiceCaption(left, FatCat.Mobile.FatcatDisplay.Quality, qualityOpts,
+                new[] { FatCat.Mobile.FatcatDisplay.Battery, FatCat.Mobile.FatcatDisplay.Normal, FatCat.Mobile.FatcatDisplay.Smooth },
+                "display.quality.battery.hint", "display.quality.normal.hint", "display.quality.smooth.hint");
             var modeOpts       = ChoiceRow(left, FatCat.Mobile.FatcatDisplay.Mode, "display.mode", "display.mode.fullscreen", "display.mode.window");
 
             // Right column: Language + More
@@ -896,12 +927,22 @@ namespace FatCat.Slothy.Tools
             var btnAch      = Tile(row1, "settings.achievements", iconTrophy);
             var btnRate     = Tile(row1, "settings.rate",         iconStar);
             var btnShare    = Tile(row2, "settings.share",        iconShare);
+            btnShare.gameObject.AddComponent<FatCat.Mobile.FatcatDisplayRow>().SettingId = FatCat.Mobile.FatcatFeatures.Share; // none on WebGL
             var btnMore     = Tile(row2, "settings.more_games",   iconGrid);
             var btnEducator = Tile(row3, "settings.educator_feedback", iconHeart);
 
             var version = Text(right, "Version", null, false, 13, PlumMuted,
                 TextAlignmentOptions.Right, "v" + Application.version);
             Size(version, -1, 20);
+
+            // "Link copied" notice: on Mac and PC, Share copies the text and link (com.fatcat.mobile 0.6.0).
+            var toast = Node("LinkCopiedToast", s);
+            Place(toast, new Vector2(0.5f, 0f), new Vector2(520, 54), new Vector2(0, 46));
+            Paint(toast, Plum, rounded, true, 64f / 27f);
+            var toastText = Text(toast, "Label", "share.copied", false, 18, Color.white, TextAlignmentOptions.Center);
+            Stretch((RectTransform)toastText.transform, 18, 18, 4, 4);
+            toast.gameObject.AddComponent<CanvasGroup>();
+            toast.gameObject.AddComponent<FatCat.Share.FatcatToast>();
 
             // Wire SettingsScreenView + BakerySettingsBackend
             var view    = s.gameObject.AddComponent<SettingsScreenView>();

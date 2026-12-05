@@ -639,6 +639,22 @@ MonoBehaviour:
     m_Key: display.mode.window
     m_Metadata:
       m_Items: []
+  - m_Id: 3997615950651392
+    m_Key: display.quality.battery.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997615996788736
+    m_Key: display.quality.normal.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997615996788737
+    m_Key: display.quality.smooth.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997615996788738
+    m_Key: share.copied
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

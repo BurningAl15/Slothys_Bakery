@@ -644,6 +644,22 @@ MonoBehaviour:
     m_Localized: Janela
     m_Metadata:
       m_Items: []
+  - m_Id: 3997615950651392
+    m_Localized: '30 fps: gasta menos bateria'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997615996788736
+    m_Localized: '60 fps: fluido e equilibrado'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997615996788737
+    m_Localized: "O m\xE1ximo do teu ecr\xE3 (at\xE9 120 fps)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997615996788738
+    m_Localized: Link copiado! Cola onde quiseres.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -140,15 +140,14 @@ namespace Fatcat.Slothy.Bakery.Shell
             string text = es
                 ? "¡Aprende fracciones horneando con Slothy!"
                 : "Learn fractions baking with Slothy!";
-            string url = Application.platform == RuntimePlatform.IPhonePlayer
-                ? null
-                : FatCat.Mobile.StoreReview.StoreUrl(null, Application.identifier, android: true);
+            string url = FatCat.Mobile.StoreReview.ShareUrl(AppStoreId, Application.identifier); // App Store link on Mac
             FatcatShare.ShareText(title, text, url);
         }
 
         private static void OpenStorePage()
         {
-            string url = Application.platform == RuntimePlatform.IPhonePlayer
+            bool apple = Application.platform == RuntimePlatform.IPhonePlayer || Application.platform == RuntimePlatform.OSXPlayer;
+            string url = apple
                 ? "https://apps.apple.com/developer/fatcat-game-studio/id1775797699"
                 : "https://play.google.com/store/apps/dev?id=7901842880017361877";
             Application.OpenURL(url);

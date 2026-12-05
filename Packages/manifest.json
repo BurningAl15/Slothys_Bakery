@@ -1,7 +1,7 @@
 {
   "dependencies": {
     "com.fatcat.localization-ui": "file:../../SharedPackages/dist/com.fatcat.localization-ui-0.2.0.tgz",
-    "com.fatcat.mobile": "file:../../SharedPackages/dist/com.fatcat.mobile-0.5.1.tgz",
+    "com.fatcat.mobile": "file:../../SharedPackages/dist/com.fatcat.mobile-0.6.0.tgz",
     "com.fatcat.settings-ui": "file:../../SharedPackages/dist/com.fatcat.settings-ui-0.1.0.tgz",
     "com.fatcat.slothy.core": "file:/Users/aldhairvera/server/projects/UnityProjects/FatcatGameStudio/CurrentlyWorkin/SharedPackages/com.fatcat.slothy.core",
     "com.fatcat.transitions": "file:../../SharedPackages/dist/com.fatcat.transitions-0.1.0.tgz",

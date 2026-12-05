@@ -642,6 +642,22 @@ MonoBehaviour:
     m_Localized: Fenster
     m_Metadata:
       m_Items: []
+  - m_Id: 3997615950651392
+    m_Localized: '30 fps: spart Akku'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997615996788736
+    m_Localized: "60 fps: fl\xFCssig und ausgewogen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997615996788737
+    m_Localized: Maximum deines Bildschirms (bis 120 fps)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3997615996788738
+    m_Localized: "Link kopiert! F\xFCge ihn \xFCberall ein."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

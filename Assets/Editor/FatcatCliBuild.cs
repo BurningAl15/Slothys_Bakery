@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
@@ -9,10 +10,12 @@ using UnityEngine;
 /// Batch build entry point used by CurrentlyWorkin/scripts/unity-build.sh (Android, iOS, WebGL, macOS, Windows).
 /// Canonical copy: CurrentlyWorkin/scripts/unity/FatcatCliBuild.cs; install it in a game with
 /// scripts/sync-cli-build.sh. Version 2 (2026-11-21): WebGL, DEV_ scenes always left out, scene list logged.
+/// Version 4 (2026-12-05): macOS kind "xcode" writes a universal (Intel + Apple silicon) Xcode project for the
+/// Mac App Store (scripts/macos-appstore.sh archives, signs and uploads it); phones always start full screen.
 /// </summary>
 public static class FatcatCliBuild
 {
-    public const int Version = 3;
+    public const int Version = 4;
 
     public static void Build()
     {
@@ -23,18 +26,21 @@ public static class FatcatCliBuild
 
         BuildTarget target;
         BuildTargetGroup targetGroup;
+        bool macXcode = false;
 
         switch (platform)
         {
             case "android":
                 target = BuildTarget.Android;
                 targetGroup = BuildTargetGroup.Android;
+                PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow;
                 EditorUserBuildSettings.buildAppBundle = kind == "aab";
                 outputPath = EnsureAndroidExtension(outputPath, kind);
                 break;
             case "ios":
                 target = BuildTarget.iOS;
                 targetGroup = BuildTargetGroup.iOS;
+                PlayerSettings.fullScreenMode = FullScreenMode.FullScreenWindow;
                 break;
             case "webgl":
                 target = BuildTarget.WebGL;
@@ -44,6 +50,7 @@ public static class FatcatCliBuild
                 target = BuildTarget.StandaloneOSX;
                 targetGroup = BuildTargetGroup.Standalone;
                 ConfigureDesktopWindow();
+                macXcode = kind == "xcode";
                 break;
             case "windows":
                 target = BuildTarget.StandaloneWindows64;
@@ -95,6 +102,15 @@ public static class FatcatCliBuild
             Debug.Log("[FatcatCliBuild] Windows backend: Mono (cross-platform build from macOS).");
         }
 
+        // Mac App Store: an Xcode project that xcodebuild archives and signs (automatic signing), universal binary.
+        object previousXcode = null, previousArchitecture = null;
+        if (macXcode)
+        {
+            previousXcode = SetMacBuildSetting("createXcodeProject", true);
+            previousArchitecture = SetMacBuildSetting("architecture", "x64ARM64");
+            Debug.Log("[FatcatCliBuild] macOS: Xcode project, universal (x64 + arm64).");
+        }
+
         BuildReport report;
         try
         {
@@ -104,6 +120,11 @@ public static class FatcatCliBuild
         {
             if (windowsBackendChanged)
                 PlayerSettings.SetScriptingBackend(BuildTargetGroup.Standalone, previousStandaloneBackend);
+            if (macXcode)
+            {
+                SetMacBuildSetting("createXcodeProject", previousXcode);
+                SetMacBuildSetting("architecture", previousArchitecture);
+            }
         }
 
         BuildSummary summary = report.summary;
@@ -132,7 +153,7 @@ public static class FatcatCliBuild
             case "webgl":
                 return $"Builds/Cli/WebGL/{productName}";
             case "macos":
-                return $"Builds/Cli/macOS/{productName}.app";
+                return kind == "xcode" ? $"Builds/Cli/macOS-Xcode/{productName}" : $"Builds/Cli/macOS/{productName}.app";
             case "windows":
                 return $"Builds/Cli/Windows/{productName}.exe";
             default:
@@ -155,6 +176,21 @@ public static class FatcatCliBuild
             ? Path.GetDirectoryName(outputPath) : outputPath;
         if (!string.IsNullOrEmpty(directory))
             Directory.CreateDirectory(directory);
+    }
+
+    /// <summary>Sets a property of UnityEditor.OSXStandalone.UserBuildSettings (Mac build support module) and returns the old value.</summary>
+    private static object SetMacBuildSetting(string property, object value)
+    {
+        var type = AppDomain.CurrentDomain.GetAssemblies()
+            .Select(assembly => assembly.GetType("UnityEditor.OSXStandalone.UserBuildSettings", false))
+            .FirstOrDefault(found => found != null);
+        var prop = type?.GetProperty(property, BindingFlags.Public | BindingFlags.Static);
+        if (prop == null)
+            throw new InvalidOperationException($"Mac build support is missing UserBuildSettings.{property}; install the Mac Build Support module.");
+        object previous = prop.GetValue(null);
+        if (value is string name && prop.PropertyType.IsEnum) value = Enum.Parse(prop.PropertyType, name);
+        prop.SetValue(null, value);
+        return previous;
     }
 
     private static void ConfigureDesktopWindow()
