@@ -35,8 +35,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 654406836224
-    m_Localized: So I would like to explain a little about the magic of comparing
-      fractions.
+    m_Localized: So I would like to explain a little about the magic of comparing fractions.
     m_Metadata:
       m_Items: []
   - m_Id: 666222190592
@@ -44,13 +43,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 683053932544
-    m_Localized: This helps you determine whether a fraction is greater than, less
-      than, or equal to another, even when their numerators or denominators are different.
+    m_Localized: This helps you determine whether a fraction is greater than, less than, or equal to another, even when their numerators or denominators are different.
     m_Metadata:
       m_Items: []
   - m_Id: 696001748992
-    m_Localized: For this task, you need to analyze the denominators of the fractions
-      to determine whether they can be compared.
+    m_Localized: For this task, you need to analyze the denominators of the fractions to determine whether they can be compared.
     m_Metadata:
       m_Items: []
   - m_Id: 1726378663936
@@ -62,13 +59,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1726382858241
-    m_Localized: As you could see, we cannot directly compare 1/2 and 3/4, so we
-      must multiply 1/2 by 2/2, which is a fraction equal to 1, turning it into 2/4.
+    m_Localized: As you could see, we cannot directly compare 1/2 and 3/4, so we must multiply 1/2 by 2/2, which is a fraction equal to 1, turning it into 2/4.
     m_Metadata:
       m_Items: []
   - m_Id: 1726382858242
-    m_Localized: The fractions 2/4 and 3/4 have the same denominator, so they can
-      be compared directly by comparing their numerators.
+    m_Localized: The fractions 2/4 and 3/4 have the same denominator, so they can be compared directly by comparing their numerators.
     m_Metadata:
       m_Items: []
   - m_Id: 1726382858243
@@ -80,18 +75,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1726382858245
-    m_Localized: 'This is the first step in comparing fractions: we must check whether
-      their denominators can be compared or are equal.'
+    m_Localized: 'This is the first step in comparing fractions: we must check whether their denominators can be compared or are equal.'
     m_Metadata:
       m_Items: []
   - m_Id: 1726382858246
-    m_Localized: If they cannot be compared, we must multiply them to get fractions
-      with comparable denominators.
+    m_Localized: If they cannot be compared, we must multiply them to get fractions with comparable denominators.
     m_Metadata:
       m_Items: []
   - m_Id: 1726382858247
-    m_Localized: For the next step, we can compare the numerators and determine whether
-      the result is greater than, less than, or equal.
+    m_Localized: For the next step, we can compare the numerators and determine whether the result is greater than, less than, or equal.
     m_Metadata:
       m_Items: []
   - m_Id: 1726382858248
@@ -99,8 +91,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1726382858249
-    m_Localized: As we saw in the first task, we must follow some steps to compare
-      fractions.
+    m_Localized: As we saw in the first task, we must follow some steps to compare fractions.
     m_Metadata:
       m_Items: []
   - m_Id: 1726387052544
@@ -108,13 +99,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1726387052545
-    m_Localized: If they are equal, the numerators will determine which fraction
-      is greater and which is less.
+    m_Localized: If they are equal, the numerators will determine which fraction is greater and which is less.
     m_Metadata:
       m_Items: []
   - m_Id: 1726387052546
-    m_Localized: If they are not equal, we must multiply the numerator and denominator
-      of the fraction by a value.
+    m_Localized: If they are not equal, we must multiply the numerator and denominator of the fraction by a value.
     m_Metadata:
       m_Items: []
   - m_Id: 1726387052547
@@ -126,13 +115,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1726387052549
-    m_Localized: Take a pencil and a piece of paper and convert the fractions if
-      needed.
+    m_Localized: Take a pencil and a piece of paper and convert the fractions if needed.
     m_Metadata:
       m_Items: []
   - m_Id: 1726387052550
-    m_Localized: Then drag and drop one of the signs <, >, or = and press the button
-      to check whether we are correct.
+    m_Localized: Then drag and drop one of the signs <, >, or = and press the button to check whether we are correct.
     m_Metadata:
       m_Items: []
   - m_Id: 1726387052551
@@ -160,8 +147,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1726387052557
-    m_Localized: You followed the steps perfectly and have almost mastered comparing
-      fractions.
+    m_Localized: You followed the steps perfectly and have almost mastered comparing fractions.
     m_Metadata:
       m_Items: []
   - m_Id: 1726387052558
@@ -169,8 +155,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1726387052559
-    m_Localized: Good work! You are almost an expert at analyzing fractions of desserts
-      and cakes.
+    m_Localized: Good work! You are almost an expert at analyzing fractions of desserts and cakes.
     m_Metadata:
       m_Items: []
   - m_Id: 1726387052560
@@ -178,9 +163,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1726391246848
-    m_Localized: For this step, we will do a final check of the orders that will
-      be delivered, so you must pay attention to the questions to confirm that each
-      order is correct.
+    m_Localized: For this step, we will do a final check of the orders that will be delivered, so you must pay attention to the questions to confirm that each order is correct.
     m_Metadata:
       m_Items: []
   - m_Id: 1726391246849
@@ -196,13 +179,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1726391246852
-    m_Localized: If we want to understand it better, we check their denominators
-      and see that they are not comparable.
+    m_Localized: If we want to understand it better, we check their denominators and see that they are not comparable.
     m_Metadata:
       m_Items: []
   - m_Id: 1726391246853
-    m_Localized: We convert 1/2 into a comparable fraction by multiplying both its
-      numerator and denominator by the same number.
+    m_Localized: We convert 1/2 into a comparable fraction by multiplying both its numerator and denominator by the same number.
     m_Metadata:
       m_Items: []
   - m_Id: 1726391246854
@@ -218,8 +199,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1726395441154
-    m_Localized: Now that you have shown your skills by comparing all these fractions,
-      I am impressed with your knowledge.
+    m_Localized: Now that you have shown your skills by comparing all these fractions, I am impressed with your knowledge.
     m_Metadata:
       m_Items: []
   - m_Id: 1726395441155

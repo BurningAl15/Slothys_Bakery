@@ -137,6 +137,13 @@ namespace FatCatStudio.Splash
             // Keep the splash independent from the destination scene. Preloading here
             // makes a slow TitleScreen look like a frozen studio logo and can prevent
             // the splash animation from being shown at all.
+            // WebGL cannot wait synchronously for Localization (Addressables): let it finish here, tables preloaded,
+            // before the first scene reads any text (2026-12-05: WaitForCompletion exception and half-Spanish UI).
+            var localizationInit = UnityEngine.Localization.Settings.LocalizationSettings.InitializationOperation;
+            float localizationDeadline = Time.realtimeSinceStartup + 15f;
+            while (!localizationInit.IsDone && Time.realtimeSinceStartup < localizationDeadline)
+                yield return null;
+
             AsyncOperation load = SceneManager.LoadSceneAsync(nextSceneIndex);
             while (load != null && !load.isDone)
             {

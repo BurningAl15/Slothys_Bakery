@@ -1,3 +1,15 @@
+## 2026-12-05 — WebGL: textos precargados y splash que espera a Localization (Claude)
+
+2026-12-05T09:49:16-05:00 — Claude, arreglo WebGL (sin build): el error «WebGLPlayer does not support synchronous Addressable loading» se reprodujo en el build WebGL de Café 1.0.42 con Chrome headless (scripts/webgl-console-probe.mjs), al cargar el inicio. Causa: lecturas síncronas de Localization (SelectedLocale, GetLocalizedString, GetTable y un WaitForCompletion explícito en Café) antes de que las tablas estuvieran cargadas; también explica el español parcial (devolvían el texto de respaldo). Arreglo: todas las tablas de texto se precargan (LocalizationPreloadSetup; etiqueta Preload en los grupos de Addressables) y la splash de Café y Bakery espera LocalizationSettings.InitializationOperation (tope 15 s) antes de la primera escena. Pizza ya esperaba.Bakery: suite EditMode 42 total, 41 aprobadas, 0 fallidas, 1 omitida; 0 'error CS'.
+
+Siguiente: Codex regenera el WebGL y verifica con `node scripts/webgl-console-probe.mjs` (en la raíz del workspace) que no aparece el error y que el juego queda en español al elegirlo.
+
+## 2026-12-05 — Builds de prueba y WebGL (Codex)
+
+EditMode 41 aprobadas, 0 fallidas, 1 omitida. Android 1.0.23 (27) aceptado por Google Play Internal; iOS 1.0.23 (17) aceptado por App Store Connect para TestFlight. Procesamiento, disponibilidad y QA en dispositivo no verificados. WebGL 1.0.23 generado: reproduce error Addressables WaitForCompletion; sin subir a itch. Bump commit dd79a29 con push.
+
+Sin publicación a producción. Capturas de macOS/Web preparadas localmente; falta carga de fichas. FastTask cloud no verificado.
+
 ## 2026-12-05 — Actualización multiplataforma (Claude)
 
 FastTask `684155e7-7ede-4802-b83e-76cef01754c4` → `testing`.

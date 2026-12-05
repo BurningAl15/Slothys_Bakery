@@ -20,24 +20,28 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-es-ES
+    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9679e552deff043278cafbe6f127ee77
     m_Address: BakeryShell_es-ES
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-es-ES
+    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d99f8c6c1488244d4a8eb6193f71be75
     m_Address: Notifications_es-ES
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-es-ES
+    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e740a923228904f2480c28c43cf6d881
     m_Address: UI_es-ES
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-es-ES
+    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 41cc14c4c2f09431ca54119971beec23, type: 2}

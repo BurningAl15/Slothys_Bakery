@@ -20,24 +20,28 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-es-MX
+    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 845da2f9f0e884fa79b24d2c0e32cae2
     m_Address: GamePhrases_es-MX
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-es-MX
+    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e6f5f924e3d2447ef8aa7c71f9f447c8
     m_Address: BakeryShell_es-MX
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-es-MX
+    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: fefa57adbaef7469f986c1d89de45027
     m_Address: UI_es-MX
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-es-MX
+    - Preload
     FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: 41cc14c4c2f09431ca54119971beec23, type: 2}

@@ -35,8 +35,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 654406836224
-    m_Localized: "As\xED que me gustar\xEDa explicarte un poco sobre la magia de
-      comparar fracciones."
+    m_Localized: "As\xED que me gustar\xEDa explicarte un poco sobre la magia de comparar fracciones."
     m_Metadata:
       m_Items: []
   - m_Id: 666222190592
@@ -44,13 +43,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 683053932544
-    m_Localized: "Con esto, puedes determinar qu\xE9 fracci\xF3n es mayor, menor
-      o igual que otra, sin importar si sus denominadores o numeradores son iguales."
+    m_Localized: "Con esto, puedes determinar qu\xE9 fracci\xF3n es mayor, menor o igual que otra, sin importar si sus denominadores o numeradores son iguales."
     m_Metadata:
       m_Items: []
   - m_Id: 696001748992
-    m_Localized: Para esta tarea, necesitas analizar el denominador de las fracciones
-      para determinar si se pueden comparar.
+    m_Localized: Para esta tarea, necesitas analizar el denominador de las fracciones para determinar si se pueden comparar.
     m_Metadata:
       m_Items: []
   - m_Id: 1726378663936
@@ -62,14 +59,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1726382858241
-    m_Localized: "Como pudiste ver, no podemos comparar directamente 1/2 y 3/4, as\xED
-      que debemos multiplicar 1/2 por 2/2, que es una fracci\xF3n equivalente a 1,
-      convirti\xE9ndola en 2/4."
+    m_Localized: "Como pudiste ver, no podemos comparar directamente 1/2 y 3/4, as\xED que debemos multiplicar 1/2 por 2/2, que es una fracci\xF3n equivalente a 1, convirti\xE9ndola en 2/4."
     m_Metadata:
       m_Items: []
   - m_Id: 1726382858242
-    m_Localized: "Las fracciones 2/4 y 3/4 tienen el mismo denominador, as\xED que
-      pueden compararse directamente comparando sus numeradores."
+    m_Localized: "Las fracciones 2/4 y 3/4 tienen el mismo denominador, as\xED que pueden compararse directamente comparando sus numeradores."
     m_Metadata:
       m_Items: []
   - m_Id: 1726382858243
@@ -81,18 +75,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1726382858245
-    m_Localized: 'Este es el primer paso para comparar fracciones: debemos revisar
-      si sus denominadores se pueden comparar o si son iguales.'
+    m_Localized: 'Este es el primer paso para comparar fracciones: debemos revisar si sus denominadores se pueden comparar o si son iguales.'
     m_Metadata:
       m_Items: []
   - m_Id: 1726382858246
-    m_Localized: "Si no se pueden comparar, debemos multiplicarlas para obtener una
-      fracci\xF3n con un denominador comparable."
+    m_Localized: "Si no se pueden comparar, debemos multiplicarlas para obtener una fracci\xF3n con un denominador comparable."
     m_Metadata:
       m_Items: []
   - m_Id: 1726382858247
-    m_Localized: Para el siguiente paso, podemos comparar los numeradores y obtener
-      un resultado que puede ser mayor, menor o igual.
+    m_Localized: Para el siguiente paso, podemos comparar los numeradores y obtener un resultado que puede ser mayor, menor o igual.
     m_Metadata:
       m_Items: []
   - m_Id: 1726382858248
@@ -100,8 +91,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1726382858249
-    m_Localized: Como vimos en la primera tarea, debemos seguir algunos pasos para
-      comparar fracciones.
+    m_Localized: Como vimos en la primera tarea, debemos seguir algunos pasos para comparar fracciones.
     m_Metadata:
       m_Items: []
   - m_Id: 1726387052544
@@ -109,13 +99,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1726387052545
-    m_Localized: "Si son iguales, los numeradores determinar\xE1n cu\xE1l es mayor
-      y cu\xE1l es menor."
+    m_Localized: "Si son iguales, los numeradores determinar\xE1n cu\xE1l es mayor y cu\xE1l es menor."
     m_Metadata:
       m_Items: []
   - m_Id: 1726387052546
-    m_Localized: "Si no son iguales, debemos multiplicar el numerador y el denominador
-      de la fracci\xF3n por un valor."
+    m_Localized: "Si no son iguales, debemos multiplicar el numerador y el denominador de la fracci\xF3n por un valor."
     m_Metadata:
       m_Items: []
   - m_Id: 1726387052547
@@ -127,13 +115,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1726387052549
-    m_Localized: "Toma un l\xE1piz y una hoja de papel y convierte las fracciones
-      si es necesario."
+    m_Localized: "Toma un l\xE1piz y una hoja de papel y convierte las fracciones si es necesario."
     m_Metadata:
       m_Items: []
   - m_Id: 1726387052550
-    m_Localized: "Luego arrastra y suelta uno de los signos <, > o = y presiona el
-      bot\xF3n para comprobar si estamos en lo correcto."
+    m_Localized: "Luego arrastra y suelta uno de los signos <, > o = y presiona el bot\xF3n para comprobar si estamos en lo correcto."
     m_Metadata:
       m_Items: []
   - m_Id: 1726387052551
@@ -161,8 +147,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1726387052557
-    m_Localized: "Seguiste los pasos perfectamente y casi dominas la comparaci\xF3n
-      de fracciones."
+    m_Localized: "Seguiste los pasos perfectamente y casi dominas la comparaci\xF3n de fracciones."
     m_Metadata:
       m_Items: []
   - m_Id: 1726387052558
@@ -170,8 +155,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1726387052559
-    m_Localized: "\xA1Buen trabajo! Ya casi eres un experto analizando fracciones
-      de postres y pasteles."
+    m_Localized: "\xA1Buen trabajo! Ya casi eres un experto analizando fracciones de postres y pasteles."
     m_Metadata:
       m_Items: []
   - m_Id: 1726387052560
@@ -179,9 +163,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1726391246848
-    m_Localized: "Para este paso, haremos una revisi\xF3n final de los pedidos que
-      ser\xE1n entregados, as\xED que debes prestar atenci\xF3n a las preguntas para
-      confirmar que el pedido est\xE1 bien."
+    m_Localized: "Para este paso, haremos una revisi\xF3n final de los pedidos que ser\xE1n entregados, as\xED que debes prestar atenci\xF3n a las preguntas para confirmar que el pedido est\xE1 bien."
     m_Metadata:
       m_Items: []
   - m_Id: 1726391246849
@@ -197,13 +179,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1726391246852
-    m_Localized: Si queremos entenderlo mejor, revisamos sus denominadores y vemos
-      que no son comparables.
+    m_Localized: Si queremos entenderlo mejor, revisamos sus denominadores y vemos que no son comparables.
     m_Metadata:
       m_Items: []
   - m_Id: 1726391246853
-    m_Localized: "Convertimos 1/2 en una fracci\xF3n comparable multiplic\xE1ndola
-      por un n\xFAmero en el denominador y en el numerador."
+    m_Localized: "Convertimos 1/2 en una fracci\xF3n comparable multiplic\xE1ndola por un n\xFAmero en el denominador y en el numerador."
     m_Metadata:
       m_Items: []
   - m_Id: 1726391246854
@@ -219,13 +199,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1726395441154
-    m_Localized: Ahora que demostraste tus habilidades comparando todas estas fracciones,
-      estoy impresionado con tu conocimiento.
+    m_Localized: Ahora que demostraste tus habilidades comparando todas estas fracciones, estoy impresionado con tu conocimiento.
     m_Metadata:
       m_Items: []
   - m_Id: 1726395441155
-    m_Localized: Siento que mereces convertirte en mi asistente estrella de ahora
-      en adelante.
+    m_Localized: Siento que mereces convertirte en mi asistente estrella de ahora en adelante.
     m_Metadata:
       m_Items: []
   references:
