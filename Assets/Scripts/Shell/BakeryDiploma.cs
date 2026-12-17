@@ -59,6 +59,7 @@ namespace Fatcat.Slothy.Bakery.Shell
             }
 
             _instance.Open(BuildData());
+            FatCat.Mobile.StoreReview.RequestInAppReviewWithCooldown(30);
         }
 
         public static void Close()

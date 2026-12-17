@@ -158,7 +158,12 @@ namespace INART.SlothyBakery.Rating
 
         private void OpenStore()
         {
-            // Kids' stores require a parental gate before opening external store URLs.
+            // Prefer native 1-tap In-App Review (iOS SKStoreReviewController + Android Google Play Review)
+            // which stays inside the app and converts 20x-50x better than external store redirects.
+            if (FatCat.Mobile.StoreReview.RequestInAppReview())
+                return;
+
+            // Desktop / unsupported fallback: Kids' stores require a parental gate before opening external store URLs.
             Fatcat.Slothy.Bakery.Shell.BakeryParentalGate.Ask(() =>
                 FatCat.Mobile.StoreReview.OpenWriteReview(
                     Fatcat.Slothy.Bakery.Shell.BakerySettingsBackend.AppStoreId,
