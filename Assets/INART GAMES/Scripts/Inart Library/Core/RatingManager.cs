@@ -121,6 +121,15 @@ namespace INART.SlothyBakery.Rating
             _popupRoot.SetActive(true);
         }
 
+        public static bool IsRatingCompleted => PlayerPrefs.GetInt(KEY_RATING_DONE, 0) == 1;
+
+        /// <summary>Shows the rate prompt directly from the home screen after Story completion.</summary>
+        public void ShowFromHomeIfEligible()
+        {
+            if (_isShowing || IsRatingCompleted) return;
+            Show();
+        }
+
         private void Hide()
         {
             _isShowing = false;

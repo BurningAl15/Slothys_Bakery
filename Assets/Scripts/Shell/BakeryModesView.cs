@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using DG.Tweening;
@@ -6,6 +7,7 @@ using FatCat.CrossPromo;
 using Fatcat.Slothy.Bakery.Modes;
 using Fatcat.Slothy.Core.ShellUI;
 using INART.SlothyBakery.Base;
+using INART.SlothyBakery.Rating;
 using INART.SlothyBakery.SceneTransition;
 using TMPro;
 using UnityEngine;
@@ -149,6 +151,9 @@ namespace Fatcat.Slothy.Bakery.Shell
             if (progressPanel != null && progressPanel.activeSelf) RefreshDashboard();
         }
 
+        private static bool _postStoryHandledThisSession;
+        private static bool _moreGamesShownThisSession;
+
         private void Start()
         {
             RefreshStatuses();
@@ -159,6 +164,35 @@ namespace Fatcat.Slothy.Bakery.Shell
                 HideHomeDockForDeferredIntro();
             if (BakerySession.ConsumePendingSummary(out var summary))
                 ShowSummary(summary);
+            StartCoroutine(RunPostStoryRateOrMoreGames());
+        }
+
+        private IEnumerator RunPostStoryRateOrMoreGames()
+        {
+            yield return new WaitForSecondsRealtime(0.9f);
+            if (!isActiveAndEnabled || Application.isBatchMode) yield break;
+            if (BakeryLanguageGate.NeedsChoice) yield break;
+            if (!BakeryStats.StoryFinished) yield break;
+            if (summaryPanel != null && summaryPanel.activeSelf) yield break;
+
+            if (!_postStoryHandledThisSession)
+            {
+                _postStoryHandledThisSession = true;
+                if (!RatingManager.IsRatingCompleted)
+                {
+                    if (RatingManager.Instance != null)
+                        RatingManager.Instance.ShowFromHomeIfEligible();
+                    else
+                        FatCat.Mobile.StoreReview.RequestInAppReviewWithCooldown(30);
+                    yield break;
+                }
+            }
+
+            if (!_moreGamesShownThisSession && RatingManager.IsRatingCompleted)
+            {
+                _moreGamesShownThisSession = true;
+                OpenMoreGames();
+            }
         }
 
         public void BeginDeferredDockIntro()
